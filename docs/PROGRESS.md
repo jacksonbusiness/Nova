@@ -87,6 +87,17 @@ Evidence, read without changing any setting:
 
 **What remains.** Setup itself needs the administrator password, which NOVA does not see. Until setup is done, closing the lid will sleep the Mac. The steps are in USER_GUIDE.md.
 
+### Field test after setup (26 December 2026)
+
+Setup was completed by the developer. The test was `while true; do date; sleep 10; done` with the lid closed, in lid-closed mode.
+
+- **09:25–09:37, plugged in:** no gaps. The loop ran at 10-second intervals throughout.
+- **09:37–09:40, on battery ("not plugged in"):** no gaps.
+
+Checked afterwards on the same Mac: the power log shows no sleep entries in the 09:24–09:40 window, and `pmset -g` reads `SleepDisabled 1` with the sudo rule in place.
+
+**What this shows:** with setup complete and lid-closed mode on, closing the lid did not sleep the Mac, on power and on battery, for the durations above. **What it does not show:** the time limit, the battery limit, heat, quit, or crash restores, which have not been run on hardware. Nor does it cover lid-closed use over a longer period, or the mode on other Macs.
+
 ## AI Guardian: Claude Code hook (on `wip/guardian-claude-hook`)
 
 **Built.** Commit `896e495` on the WIP branch. It contains:
