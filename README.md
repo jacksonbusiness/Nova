@@ -17,6 +17,18 @@ NOVA is a native macOS application written in Swift and SwiftUI, targeting macOS
 - NOVA is distributed without an Apple Developer ID, so macOS shows an "unidentified developer" warning. Open it with Control-click › Open the first time.
 - Xcode 27.3 or later for local builds (full Xcode, not Command Line Tools alone). CI is pinned to Xcode 26.6 on macOS 26; that pin has not been run yet. See [docs/TESTING.md](docs/TESTING.md).
 
+## What NOVA does
+
+- **Keep awake now**: a session from 15 minutes to 24 hours, with the display on or allowed to sleep.
+- **Schedules**: keep awake only inside windows you set, including overnight and across daylight saving time.
+- **Presets**: Work, Downloading, Presenting, and Development, or your own. Start one from the main window or the menu bar.
+- **Battery protection and warnings**: stop a session at a low battery (optional), and warn when the battery is low.
+- **Notifications**: each kind of event has its own switch. NOVA asks for permission only when you turn one on.
+- **Lid-closed mode (experimental)**: keep the Mac awake with the lid closed. It needs a one-time administrator approval, uses an undocumented macOS setting, and turns off automatically at a time limit, at a low battery, when the Mac gets hot, and when NOVA quits. See [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
+- **AI Guardian**: off by default. Not connected to any AI agent yet.
+
+NOVA makes no network connections and collects no data. See [docs/PRIVACY.md](docs/PRIVACY.md).
+
 ## Build and run
 
 ```bash
@@ -52,6 +64,7 @@ LICENSE           MIT License
 
 ## Documentation
 
+- [Progress and changelog notes](docs/PROGRESS.md): what is built, what is verified, and what is not yet
 - [Feature status](docs/FEATURES.md): implemented, partial, and not implemented, with the verification behind each
 - [User guide](docs/USER_GUIDE.md): how to use NOVA and its limits
 - [Architecture](docs/ARCHITECTURE.md): decisions and open items

@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 - Experimental, opt-in lid-closed keep-awake through one admin-approved sudo rule (`pmset -a disablesleep`, undocumented by Apple). Battery and heat safety, quit and watchdog restoration, and a setup screen. See PLATFORM_CONSTRAINTS.md section 8.
+- Lid-closed time limit: 8 hours by default, with 1, 2, 4, 8, 12 hours, or no limit.
+- A notification when lid-closed mode turns off, saying why: time limit, low battery, heat, quit, crash, or turned off by you. After a crash, the notice appears when NOVA next opens.
 
 ### Changed
 - The App Sandbox is off (owner decision), so the sudo rule can be installed. NOVA still has no network entitlement.

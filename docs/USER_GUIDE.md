@@ -70,15 +70,30 @@ NOVA contains a Claude Code adapter for the documented hook format. **No agent i
 Use it only with the Mac ventilated and, ideally, on power. A closed laptop in a bag can overheat.
 
 1. Turn on **Keep awake with the lid closed** in the Overview.
-2. The first time, NOVA explains what it will change and asks macOS for your administrator password. NOVA never sees the password.
+2. The first time, NOVA shows a setup screen that says what it will change. Then macOS asks for your administrator password. NOVA never sees the password.
 3. After setup, the switch needs no password.
 
-NOVA turns sleep back on automatically when the battery reaches the limit you set (default 20%, adjustable 5–50%), when the Mac gets hot, and when NOVA quits. If NOVA crashes, a watchdog restores sleep within about two minutes.
+**Time limit.** The default is 8 hours. You can choose 1, 2, 4, 8, or 12 hours, or **No limit**. When the limit is reached, sleep comes back on even if the lid is still closed. The time asleep counts toward the limit.
 
-To remove it, press **Remove Permission** in the same section. Or, in Terminal:
+**Sleep comes back on automatically** when:
+
+- the time limit is reached;
+- the battery reaches the limit you set (default 20%, adjustable 5–50%), while on battery;
+- the Mac gets hot;
+- you turn the switch off;
+- NOVA quits.
+
+Each time, NOVA posts a notification that says why sleep came back on, if you have the Lid-closed notification turned on in Settings.
+
+**If NOVA crashes**, a watchdog restores sleep within about two minutes. The watchdog cannot show the notification itself, so NOVA shows it the next time it opens.
+
+**Remove permission.** Press **Remove Permission** in the same section. macOS asks for your password. This turns sleep back on, deletes NOVA's sudo rule, and removes the watchdog. Or do it by hand in Terminal:
 
 ```
 sudo rm /etc/sudoers.d/nova-lid
 sudo pmset -a disablesleep 0
 ```
 
+**If you move NOVA** to another folder, run setup again. The watchdog points at the app's location, so it stops working when the app moves. Turn the switch off first, or remove the permission, and then set it up again from the new location.
+
+**Undocumented setting.** Lid-closed mode uses `pmset -a disablesleep`, which Apple does not document. Apple can change or remove it in a macOS update, and then the feature stops working.

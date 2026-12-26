@@ -34,7 +34,7 @@ Clear the history in Activity. Delete schedules and custom presets in their sect
 
 ## Lid-closed mode
 
-- NOVA writes two local files: a heartbeat timestamp in `~/Library/Application Support/NOVA/lid-heartbeat` while the mode is on, and a LaunchAgent file in `~/Library/LaunchAgents/` after you set it up. Both are removed when you remove the permission.
+- NOVA writes local files: a heartbeat timestamp in `~/Library/Application Support/NOVA/lid-heartbeat` while the mode is on, a pending-notice reason code in `lid-pending-notice` after a watchdog reset (deleted after the next launch), and a LaunchAgent file in `~/Library/LaunchAgents/` after you set it up. They are removed when you remove the permission, except the pending notice, which the next launch deletes.
 - The sudo rule in `/etc/sudoers.d/nova-lid` records only your user name and the two commands it allows.
 - The mode reads the battery level, the thermal state, and the `pmset -g` setting on your Mac. None of it leaves the Mac.
 - NOVA has no network entitlement, and the app is no longer sandboxed. Nothing in the app sends data off the Mac.

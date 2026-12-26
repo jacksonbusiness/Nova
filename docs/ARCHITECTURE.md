@@ -441,7 +441,9 @@ Events reach the notifications through `NotificationRouter` (app layer): `Sessio
 
 **Tests.** Pure rules, parsing, and generated text (NOVACore); the system layer with a fake runner, including `sh -n` and `visudo -cf` on the generated text (NOVASystem); the model with a scripted runner that decodes the admin script (app). None of them runs a real command as root.
 
-**Not verified.** The admin prompt and the rule on a real Mac; whether `disablesleep` keeps a closed Mac awake; the watchdog under launchd; behaviour across macOS updates.
+**Time limit and notices.** `LidClosed.stopReason` checks heat, then battery, then the time limit. The time limit uses a monotonic clock, so time asleep counts. `LidClosed.RestoreReason` names every restore, and `noticeText(for:)` writes its notice. The model reports each restore through a callback passed in at creation. That callback is set before the first check, so a stale value found at launch is still announced. A watchdog reset writes a pending reason code, which the app delivers at its next launch.
+
+**Not verified.** The admin prompt and the rule on a real Mac; whether `disablesleep` keeps a closed Mac awake; the watchdog under launchd; live notification delivery; the crash notice; behaviour across macOS updates.
 
 ## 6. Next steps
 

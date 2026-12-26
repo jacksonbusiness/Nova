@@ -39,7 +39,8 @@ See SECURITY.md in the repository root.
 - **One rule, two commands.** `/etc/sudoers.d/nova-lid` is root-owned, mode 0440, and checked with `visudo` before and after it is installed. It allows only `/usr/bin/pmset -a disablesleep 1` and `0` for the installing user, with no password. The user name is checked against a strict pattern before the rule is built.
 - **Password.** Installing and removing the rule go through macOS's administrator prompt. NOVA never receives the password and never stores it.
 - **Admin script.** The script run as root is fixed text, embedded as base64. Its only variable is the validated user name, and it runs no other command as administrator.
-- **Failure restores sleep.** Turning the mode off, quitting, the battery limit, serious heat, and a stale heartbeat all set sleep back to normal. A LaunchAgent (`com.jacksonbusiness.nova.lidwatchdog`) runs every 60 seconds and restores sleep when the heartbeat is more than 90 seconds old. Launch also restores a value left by an earlier run.
+- **Failure restores sleep.** Turning the mode off, the time limit, quitting, the battery limit, serious heat, and a stale heartbeat all set sleep back to normal, and each one is named in a notification. A LaunchAgent (`com.jacksonbusiness.nova.lidwatchdog`) runs every 60 seconds and restores sleep when the heartbeat is more than 90 seconds old. Launch also restores a value left by an earlier run.
 - **Undocumented setting.** `pmset -a disablesleep` is not documented by Apple. The feature may stop working in a macOS update, and the app says so.
+- **Pending notice.** When the watchdog restores sleep, it writes a short reason code to `~/Library/Application Support/NOVA/lid-pending-notice`. The app reads it once at launch and deletes it. The file holds no user data.
 - **Removal.** Remove Permission deletes the rule, restores sleep, and removes the LaunchAgent. The docs give the Terminal commands to do the same by hand.
 

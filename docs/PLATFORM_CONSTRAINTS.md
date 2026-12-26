@@ -104,6 +104,7 @@ This section records the owner's decision to add lid-closed keep-awake, which su
 - **Mechanism:** `pmset -a disablesleep 1` and `0`, which `pmset(1)` does not document. It appears in `pmset -g` as `SleepDisabled`.
 - **Privilege:** one-time installation of `/etc/sudoers.d/nova-lid` (root-owned, mode 0440) after the macOS administrator prompt. It is checked with `visudo -cf` before install and `visudo -c` after. It allows exactly `/usr/bin/pmset -a disablesleep 1` and `/usr/bin/pmset -a disablesleep 0` for the current user, with no password.
 - **Password:** NOVA never receives it. macOS's own prompt, via `osascript ... with administrator privileges`, handles it.
-- **Safety:** battery limit (default 20%, 5–50%), serious or critical thermal state, quit, a heartbeat file, and a LaunchAgent watchdog (`--lid-watchdog`, every 60 s) that restores sleep when the heartbeat is more than 90 s old.
+- **Safety:** time limit (8 h default; 1, 2, 4, 8, 12 h, or none), battery limit (default 20%, 5–50%), serious or critical thermal state, quit, a heartbeat file, and a LaunchAgent watchdog (`--lid-watchdog`, every 60 s) that restores sleep when the heartbeat is more than 90 s old.
+- **Notice:** every restore names its reason. Live restores post immediately. After a watchdog reset, the notice is stored and shown when NOVA next opens, because delivery from the watchdog process is unverified.
 - **Not verified:** the admin prompt and rule on a real Mac, a closed-lid test on any hardware, the watchdog under launchd, and whether `disablesleep` keeps every Mac awake with the lid closed.
 
