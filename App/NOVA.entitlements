@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- App Sandbox is required. Validated: activities, power reads, and sandbox denial of sockets
+         all behave as designed under this entitlement set (docs/TECHNICAL_VALIDATION.md, 3.7). -->
+    <key>com.apple.security.app-sandbox</key>
+    <true/>
+    <!-- Deliberately absent: com.apple.security.network.client and network.server.
+         NOVA makes no network connections. -->
+</dict>
+</plist>

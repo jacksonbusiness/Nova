@@ -1,0 +1,67 @@
+# NOVA
+
+NOVA is a native macOS application written in Swift and SwiftUI, targeting macOS 14 (Sonoma) and later.
+
+> **Status:** Session engine, scheduling, presets, history, notifications, low-battery warnings, a menu bar popover with presets, and an interactive weekly timeline are implemented and unit-tested. Several parts are not verified on hardware, and the AI Guardian integration is partial. See [docs/FEATURES.md](docs/FEATURES.md) for the exact status of each feature.
+
+## Principles
+
+- **Native first.** Swift and SwiftUI, built on supported Apple APIs only.
+- **Honest about platform limits.** NOVA does not override, bypass, or modify macOS closed-lid sleep behavior, and nothing in this project should claim that it can. See [docs/PLATFORM_CONSTRAINTS.md](docs/PLATFORM_CONSTRAINTS.md).
+- **Private by default.** No network access, no telemetry. See [docs/PRIVACY.md](docs/PRIVACY.md).
+- **Production quality.** Tested, documented, and reviewed before merge.
+
+## Requirements
+
+- macOS 14.0 or later (deployment target)
+- Xcode 27.3 or later for local builds (full Xcode, not Command Line Tools alone). CI is pinned to Xcode 26.6 on macOS 26; that pin has not been run yet. See [docs/TESTING.md](docs/TESTING.md).
+
+## Build and run
+
+```bash
+# Build and test the application
+xcodebuild -project NOVA.xcodeproj -scheme NOVA -destination 'platform=macOS' test
+
+# Test the core and system package
+cd Packages/NOVAKit && swift test && cd -
+
+# Run the app from the command line
+xcodebuild -project NOVA.xcodeproj -scheme NOVA -destination 'platform=macOS' -derivedDataPath build build
+open build/Build/Products/Debug/NOVA.app
+```
+
+Or open `NOVA.xcodeproj` in Xcode and press Run. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for details.
+
+## Repository layout
+
+```
+App/              Application target: entry point, app delegate, dependency container, views, entitlements
+AppTests/         Application unit tests
+UITests/          UI tests (informational in CI)
+Packages/NOVAKit  Swift package: NOVACore (pure logic) and NOVASystem (OS adapters), with their tests
+NOVA.xcodeproj    Application project and shared scheme
+Validation/       Technical spikes and reproducible checks
+docs/             Architecture, platform constraints, privacy, security, testing, and feature status
+.github/          CI workflow and issue and pull request templates
+CHANGELOG.md      Release notes (Keep a Changelog format)
+CONTRIBUTING.md   How to contribute
+SECURITY.md       How to report vulnerabilities
+LICENSE           MIT License
+```
+
+## Documentation
+
+- [Feature status](docs/FEATURES.md): implemented, partial, and not implemented, with the verification behind each
+- [User guide](docs/USER_GUIDE.md): how to use NOVA and its limits
+- [Architecture](docs/ARCHITECTURE.md): decisions and open items
+- [Platform constraints](docs/PLATFORM_CONSTRAINTS.md): what NOVA can and cannot do on macOS
+- [Privacy](docs/PRIVACY.md) and [security model](docs/SECURITY.md)
+- [Testing](docs/TESTING.md): what is automated, what is not, and how to run it
+- [Installation](docs/INSTALLATION.md) and [development workflow](docs/DEVELOPMENT.md)
+- [Distribution preparation](docs/DISTRIBUTION.md): Developer ID, notarization, and sandbox requirements (not yet executed)
+- [Technical and manual validation](docs/TECHNICAL_VALIDATION.md): spike results, measurements, and the manual checklist
+- [Contributing](CONTRIBUTING.md) and [Security policy](SECURITY.md)
+
+## License
+
+Released under the [MIT License](LICENSE).

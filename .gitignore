@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Trashes
+.fseventsd
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.xcscmblueprint
+xcuserdata/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Carthage / CocoaPods (only if adopted; harmless otherwise)
+Carthage/Build/
+Pods/
+
+# Environment and secrets
+.env
+.env.*
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+*.certificate
+secrets/
+
+# Editor and tool state
+.vscode/
+.idea/
+*.swp
+.claude/settings.local.json

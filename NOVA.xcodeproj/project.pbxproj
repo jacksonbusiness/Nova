@@ -1,0 +1,990 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EEB00BA7EE2899A2A6221FA5 /* AIGuardianModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 682C2D9962C81FC246A3C05C /* AIGuardianModel.swift */;
+		};
+		706BFDE8DE19453CA4847CCD /* AIGuardianView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C8B5C318BB4E0DCA984BA3CF /* AIGuardianView.swift */;
+		};
+		272923E6FFE2FF2B316C792D /* ActiveTicker.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1B7766BE9F86170797AEAA4C /* ActiveTicker.swift */;
+		};
+		0A0247755BF55CC6C923A560 /* ActivityView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = A370B42C3BE82905AD7B2807 /* ActivityView.swift */;
+		};
+		6054F387DD62D3FD3E83DF0D /* AppDelegate.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 783EC7CAE7D0D0D827FDEDBF /* AppDelegate.swift */;
+		};
+		1187D9CE0C77178A1879F58F /* AppEnvironment.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 98A98A8D12AAAE9D910CAC37 /* AppEnvironment.swift */;
+		};
+		B7C738F766EEF59218FC96A2 /* AppEnvironmentTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = F6A205906F8E473A1F25BD81 /* AppEnvironmentTests.swift */;
+		};
+		321D7FDD8F040FF758FAB057 /* AppPreferences.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 935AD54EDCAC40F3B3484501 /* AppPreferences.swift */;
+		};
+		D5130C8D4641F8D4A4DB609C /* AppPreferencesTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4383DBE739143896C96EEDF2 /* AppPreferencesTests.swift */;
+		};
+		10DED7DB2CDD0B73252AA8A7 /* Copy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4532CAE8D3F8223BF960975E /* Copy.swift */;
+		};
+		5A0A10806510B4E191A47B61 /* DashboardModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 88BA4195EA2BB94CE7BB5513 /* DashboardModel.swift */;
+		};
+		9CAB5ABBDE2841ECA553DB75 /* DashboardModelTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 40AA15138837032911FB5DCF /* DashboardModelTests.swift */;
+		};
+		00BE6690002B9A292B6CACA3 /* DashboardSnapshotTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = B32B3310291319773916C923 /* DashboardSnapshotTests.swift */;
+		};
+		63CA4BA690907C8F3E464A06 /* DashboardView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 37220FE51890B8466F61FB33 /* DashboardView.swift */;
+		};
+		645966670D8C2880CBAA2515 /* FeatureModelTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = C72B34C74951158265223DDC /* FeatureModelTests.swift */;
+		};
+		E2FA980037437DDA7DE20841 /* FormattingTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FED223970AACC3660A700E68 /* FormattingTests.swift */;
+		};
+		7A63F30EB12266D172AB5248 /* LoginItem.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 167ED79BAC98D7DF4D0A476B /* LoginItem.swift */;
+		};
+		D679523CB0970430C53EEF0F /* MainWindow.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5B7A49D29F525192BA83DFF8 /* MainWindow.swift */;
+		};
+		AA5BACC49E8B004710FAC663 /* ManualAssertionFailureTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 7BEBC12EC59468041A7D1DFF /* ManualAssertionFailureTests.swift */;
+		};
+		0B013DD19075B7123B30B432 /* MenuBarContent.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = FC1BF72DFA5E3507F57C2DBF /* MenuBarContent.swift */;
+		};
+		FF8497A050D41A820EF84F32 /* NOVAApp.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 9307324FEABE1A8614BF4EA5 /* NOVAApp.swift */;
+		};
+		3D29BF2410C0E86B039959B7 /* NOVACore in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 8B82DCF12665A770C88720BC /* NOVACore */;
+		};
+		6D2087D5A87780F40A649464 /* NOVASystem in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 430CF810F34CD7ABDFD7E362 /* NOVASystem */;
+		};
+		8D17D5CCBC2A00B6ED8824A0 /* NOVAUITests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 413AF183BE1446C93810C77B /* NOVAUITests.swift */;
+		};
+		AE38409C9F05F6881606E61F /* NotificationCopy.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 12AD42F403B270CF566F9B96 /* NotificationCopy.swift */;
+		};
+		5D37360DB879D9FE2FA42276 /* NotificationRouter.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 19D49CCDFD236F3047C05C94 /* NotificationRouter.swift */;
+		};
+		443C777252E595BB330F9A49 /* NotificationRouterTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 3103595A0FD253791B1E53B8 /* NotificationRouterTests.swift */;
+		};
+		65F8E06FE3695CF1E1D42BB0 /* PopoverAndDialTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = EA978E294E3FD433EA6507A3 /* PopoverAndDialTests.swift */;
+		};
+		07ED5694245F0C9457355075 /* PopoverPresetTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 6ED7E62DD1252D9CA349F122 /* PopoverPresetTests.swift */;
+		};
+		7E148014F0E898676836B89B /* PresetModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = DEEE2B58A5D10AB984AC4915 /* PresetModel.swift */;
+		};
+		8A59F0AD7CA276E11827CB7C /* PresetsView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 430F4C433AD9422272CCBCF5 /* PresetsView.swift */;
+		};
+		8715583A7E3F5D8CC48DF107 /* RenderingTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4B5240062F48A753C8718679 /* RenderingTests.swift */;
+		};
+		7AD54C33D51C82A1868975E7 /* ScheduleDraft.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5C2AC83C955A0FB5D0A607F4 /* ScheduleDraft.swift */;
+		};
+		EC1B13967CF6C38AC9DF55B2 /* SchedulingView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CA06C741D34D4FACB3C161DC /* SchedulingView.swift */;
+		};
+		F5F0D80D9B2F5A28F3D827B8 /* SessionDial.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 22B8BB10868ACC88FC9EEFBA /* SessionDial.swift */;
+		};
+		1E400A83C219119FA5E1088B /* SessionSetup.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E77CED61B7E7CB9C33CDD586 /* SessionSetup.swift */;
+		};
+		037BC7DE3FD6CC946182C306 /* SessionSetupTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1A0E78CAE8269F8C9819D11A /* SessionSetupTests.swift */;
+		};
+		B50A0C1ED59C68B437E134AA /* SettingsModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = E3C4D5068D1ED9C074F86739 /* SettingsModel.swift */;
+		};
+		7867DB8EB945AB12269074A2 /* SettingsModelTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1DEC2155086A7C93C2BF4486 /* SettingsModelTests.swift */;
+		};
+		3EDA5C64843C290DE2F7DA26 /* SettingsView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 4983C13EFF8750AB6315D4A9 /* SettingsView.swift */;
+		};
+		77275815B8B621A07C93373E /* TestDoubles.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 1E0924C44B3DCF4DF9DD7303 /* TestDoubles.swift */;
+		};
+		1C23DA87D9357E5A92E4C1CE /* TimelineDraftTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = CEFECD20FAB45270241EB262 /* TimelineDraftTests.swift */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		442D136F2CCA8363379B51AC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3435DDA2687639586BF0B70 /* NOVA */;
+			remoteInfo = NOVA;
+		};
+		195DCDB5D95D6573DC520651 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3435DDA2687639586BF0B70 /* NOVA */;
+			remoteInfo = NOVA;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		682C2D9962C81FC246A3C05C /* AIGuardianModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AIGuardianModel.swift;
+			sourceTree = "<group>";
+		};
+		C8B5C318BB4E0DCA984BA3CF /* AIGuardianView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AIGuardianView.swift;
+			sourceTree = "<group>";
+		};
+		1B7766BE9F86170797AEAA4C /* ActiveTicker.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ActiveTicker.swift;
+			sourceTree = "<group>";
+		};
+		A370B42C3BE82905AD7B2807 /* ActivityView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ActivityView.swift;
+			sourceTree = "<group>";
+		};
+		783EC7CAE7D0D0D827FDEDBF /* AppDelegate.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppDelegate.swift;
+			sourceTree = "<group>";
+		};
+		98A98A8D12AAAE9D910CAC37 /* AppEnvironment.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppEnvironment.swift;
+			sourceTree = "<group>";
+		};
+		F6A205906F8E473A1F25BD81 /* AppEnvironmentTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppEnvironmentTests.swift;
+			sourceTree = "<group>";
+		};
+		935AD54EDCAC40F3B3484501 /* AppPreferences.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppPreferences.swift;
+			sourceTree = "<group>";
+		};
+		4383DBE739143896C96EEDF2 /* AppPreferencesTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AppPreferencesTests.swift;
+			sourceTree = "<group>";
+		};
+		4532CAE8D3F8223BF960975E /* Copy.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Copy.swift;
+			sourceTree = "<group>";
+		};
+		88BA4195EA2BB94CE7BB5513 /* DashboardModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DashboardModel.swift;
+			sourceTree = "<group>";
+		};
+		40AA15138837032911FB5DCF /* DashboardModelTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DashboardModelTests.swift;
+			sourceTree = "<group>";
+		};
+		B32B3310291319773916C923 /* DashboardSnapshotTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DashboardSnapshotTests.swift;
+			sourceTree = "<group>";
+		};
+		37220FE51890B8466F61FB33 /* DashboardView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = DashboardView.swift;
+			sourceTree = "<group>";
+		};
+		C72B34C74951158265223DDC /* FeatureModelTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FeatureModelTests.swift;
+			sourceTree = "<group>";
+		};
+		FED223970AACC3660A700E68 /* FormattingTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FormattingTests.swift;
+			sourceTree = "<group>";
+		};
+		167ED79BAC98D7DF4D0A476B /* LoginItem.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LoginItem.swift;
+			sourceTree = "<group>";
+		};
+		5B7A49D29F525192BA83DFF8 /* MainWindow.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MainWindow.swift;
+			sourceTree = "<group>";
+		};
+		7BEBC12EC59468041A7D1DFF /* ManualAssertionFailureTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ManualAssertionFailureTests.swift;
+			sourceTree = "<group>";
+		};
+		FC1BF72DFA5E3507F57C2DBF /* MenuBarContent.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MenuBarContent.swift;
+			sourceTree = "<group>";
+		};
+		84337AD8D27FCD69AF2C4FC2 /* NOVA.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = NOVA.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BE8B17B55992B2BFE416034B /* NOVA.entitlements */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = NOVA.entitlements;
+			sourceTree = "<group>";
+		};
+		9307324FEABE1A8614BF4EA5 /* NOVAApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NOVAApp.swift;
+			sourceTree = "<group>";
+		};
+		B5A2BEBE86215B3F6D160426 /* NOVAAppTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = NOVAAppTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		413AF183BE1446C93810C77B /* NOVAUITests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NOVAUITests.swift;
+			sourceTree = "<group>";
+		};
+		8A3D1D552712E12F81E1CBBF /* NOVAUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = NOVAUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		12AD42F403B270CF566F9B96 /* NotificationCopy.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NotificationCopy.swift;
+			sourceTree = "<group>";
+		};
+		19D49CCDFD236F3047C05C94 /* NotificationRouter.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NotificationRouter.swift;
+			sourceTree = "<group>";
+		};
+		3103595A0FD253791B1E53B8 /* NotificationRouterTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NotificationRouterTests.swift;
+			sourceTree = "<group>";
+		};
+		EA978E294E3FD433EA6507A3 /* PopoverAndDialTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PopoverAndDialTests.swift;
+			sourceTree = "<group>";
+		};
+		6ED7E62DD1252D9CA349F122 /* PopoverPresetTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PopoverPresetTests.swift;
+			sourceTree = "<group>";
+		};
+		DEEE2B58A5D10AB984AC4915 /* PresetModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PresetModel.swift;
+			sourceTree = "<group>";
+		};
+		430F4C433AD9422272CCBCF5 /* PresetsView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PresetsView.swift;
+			sourceTree = "<group>";
+		};
+		4B5240062F48A753C8718679 /* RenderingTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RenderingTests.swift;
+			sourceTree = "<group>";
+		};
+		5C2AC83C955A0FB5D0A607F4 /* ScheduleDraft.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ScheduleDraft.swift;
+			sourceTree = "<group>";
+		};
+		CA06C741D34D4FACB3C161DC /* SchedulingView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SchedulingView.swift;
+			sourceTree = "<group>";
+		};
+		22B8BB10868ACC88FC9EEFBA /* SessionDial.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SessionDial.swift;
+			sourceTree = "<group>";
+		};
+		E77CED61B7E7CB9C33CDD586 /* SessionSetup.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SessionSetup.swift;
+			sourceTree = "<group>";
+		};
+		1A0E78CAE8269F8C9819D11A /* SessionSetupTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SessionSetupTests.swift;
+			sourceTree = "<group>";
+		};
+		E3C4D5068D1ED9C074F86739 /* SettingsModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsModel.swift;
+			sourceTree = "<group>";
+		};
+		1DEC2155086A7C93C2BF4486 /* SettingsModelTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsModelTests.swift;
+			sourceTree = "<group>";
+		};
+		4983C13EFF8750AB6315D4A9 /* SettingsView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = SettingsView.swift;
+			sourceTree = "<group>";
+		};
+		1E0924C44B3DCF4DF9DD7303 /* TestDoubles.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TestDoubles.swift;
+			sourceTree = "<group>";
+		};
+		CEFECD20FAB45270241EB262 /* TimelineDraftTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = TimelineDraftTests.swift;
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6EFAB1ECC0D092E20FE51FCD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = (
+				3D29BF2410C0E86B039959B7 /* NOVACore in Frameworks */,
+				6D2087D5A87780F40A649464 /* NOVASystem in Frameworks */,
+			);
+		};
+		54AB89D79F92BD2966E41BD8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = ();
+		};
+		C5F0E12A2EBB0BB9CD7DB07A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = ();
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE /*  */ = {
+			isa = PBXGroup;
+			children = (
+				D1D0524B025E57AFFF263442 /* App */,
+				42C3B1B8B56A41A24B66BEE4 /* AppTests */,
+				055C91336A1BA92BA225F99B /* UITests */,
+				2F3A6B1E78F896718625FF06 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D1D0524B025E57AFFF263442 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				783EC7CAE7D0D0D827FDEDBF /* AppDelegate.swift */,
+				98A98A8D12AAAE9D910CAC37 /* AppEnvironment.swift */,
+				BE8B17B55992B2BFE416034B /* NOVA.entitlements */,
+				9307324FEABE1A8614BF4EA5 /* NOVAApp.swift */,
+				15D39652595512DBE3669CE0 /* Presentation */,
+				99D45A13655825DDF9DB3FC4 /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		42C3B1B8B56A41A24B66BEE4 /* AppTests */ = {
+			isa = PBXGroup;
+			children = (
+				F6A205906F8E473A1F25BD81 /* AppEnvironmentTests.swift */,
+				4383DBE739143896C96EEDF2 /* AppPreferencesTests.swift */,
+				40AA15138837032911FB5DCF /* DashboardModelTests.swift */,
+				B32B3310291319773916C923 /* DashboardSnapshotTests.swift */,
+				C72B34C74951158265223DDC /* FeatureModelTests.swift */,
+				FED223970AACC3660A700E68 /* FormattingTests.swift */,
+				7BEBC12EC59468041A7D1DFF /* ManualAssertionFailureTests.swift */,
+				3103595A0FD253791B1E53B8 /* NotificationRouterTests.swift */,
+				EA978E294E3FD433EA6507A3 /* PopoverAndDialTests.swift */,
+				6ED7E62DD1252D9CA349F122 /* PopoverPresetTests.swift */,
+				4B5240062F48A753C8718679 /* RenderingTests.swift */,
+				1A0E78CAE8269F8C9819D11A /* SessionSetupTests.swift */,
+				1DEC2155086A7C93C2BF4486 /* SettingsModelTests.swift */,
+				1E0924C44B3DCF4DF9DD7303 /* TestDoubles.swift */,
+				CEFECD20FAB45270241EB262 /* TimelineDraftTests.swift */,
+			);
+			path = AppTests;
+			sourceTree = "<group>";
+		};
+		15D39652595512DBE3669CE0 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				682C2D9962C81FC246A3C05C /* AIGuardianModel.swift */,
+				935AD54EDCAC40F3B3484501 /* AppPreferences.swift */,
+				4532CAE8D3F8223BF960975E /* Copy.swift */,
+				88BA4195EA2BB94CE7BB5513 /* DashboardModel.swift */,
+				167ED79BAC98D7DF4D0A476B /* LoginItem.swift */,
+				12AD42F403B270CF566F9B96 /* NotificationCopy.swift */,
+				19D49CCDFD236F3047C05C94 /* NotificationRouter.swift */,
+				DEEE2B58A5D10AB984AC4915 /* PresetModel.swift */,
+				5C2AC83C955A0FB5D0A607F4 /* ScheduleDraft.swift */,
+				E77CED61B7E7CB9C33CDD586 /* SessionSetup.swift */,
+				E3C4D5068D1ED9C074F86739 /* SettingsModel.swift */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				84337AD8D27FCD69AF2C4FC2 /* NOVA.app */,
+				B5A2BEBE86215B3F6D160426 /* NOVAAppTests.xctest */,
+				8A3D1D552712E12F81E1CBBF /* NOVAUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		055C91336A1BA92BA225F99B /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				413AF183BE1446C93810C77B /* NOVAUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		99D45A13655825DDF9DB3FC4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1B7766BE9F86170797AEAA4C /* ActiveTicker.swift */,
+				A370B42C3BE82905AD7B2807 /* ActivityView.swift */,
+				C8B5C318BB4E0DCA984BA3CF /* AIGuardianView.swift */,
+				37220FE51890B8466F61FB33 /* DashboardView.swift */,
+				5B7A49D29F525192BA83DFF8 /* MainWindow.swift */,
+				FC1BF72DFA5E3507F57C2DBF /* MenuBarContent.swift */,
+				430F4C433AD9422272CCBCF5 /* PresetsView.swift */,
+				CA06C741D34D4FACB3C161DC /* SchedulingView.swift */,
+				22B8BB10868ACC88FC9EEFBA /* SessionDial.swift */,
+				4983C13EFF8750AB6315D4A9 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E3435DDA2687639586BF0B70 /* NOVA */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5505F9AF814A7F0992DE2402 /* Build configuration list for PBXNativeTarget "NOVA" */;
+			buildPhases = (
+				4821909E9BF9E73E471FEA84 /* Sources */,
+				6EFAB1ECC0D092E20FE51FCD /* Frameworks */,
+				F667297ED3AB90EAC07798D4 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = NOVA;
+			packageProductDependencies = (
+				8B82DCF12665A770C88720BC /* NOVACore */,
+				430CF810F34CD7ABDFD7E362 /* NOVASystem */,
+			);
+			productName = NOVA;
+			productReference = 84337AD8D27FCD69AF2C4FC2 /* NOVA.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5DED2D04DB49D4091162647E /* NOVAAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E5A230C5C352779E4F6499D2 /* Build configuration list for PBXNativeTarget "NOVAAppTests" */;
+			buildPhases = (
+				BDA9E329ACCE0E746140CA84 /* Sources */,
+				54AB89D79F92BD2966E41BD8 /* Frameworks */,
+				25B7C02526925672442B0E39 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				19B99D484993B4352A38EE7E /* PBXTargetDependency */,
+			);
+			name = NOVAAppTests;
+			productName = NOVAAppTests;
+			productReference = B5A2BEBE86215B3F6D160426 /* NOVAAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4DC9AB8823C15056D9BE3724 /* NOVAUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21B87CF1F142C5218F838559 /* Build configuration list for PBXNativeTarget "NOVAUITests" */;
+			buildPhases = (
+				43A4BB43995D71C3E32F34FE /* Sources */,
+				C5F0E12A2EBB0BB9CD7DB07A /* Frameworks */,
+				461F68AA69C2A319ECF82A0D /* Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				5546B083C62295A70B6E5DAC /* PBXTargetDependency */,
+			);
+			name = NOVAUITests;
+			productName = NOVAUITests;
+			productReference = 8A3D1D552712E12F81E1CBBF /* NOVAUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					E3435DDA2687639586BF0B70 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					5DED2D04DB49D4091162647E = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = E3435DDA2687639586BF0B70;
+					};
+					4DC9AB8823C15056D9BE3724 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = E3435DDA2687639586BF0B70;
+					};
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "NOVA" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE /*  */;
+			packageReferences = (
+				2F6BC13275D2F0A465A84047 /* XCLocalSwiftPackageReference "Packages/NOVAKit" */,
+			);
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E3435DDA2687639586BF0B70 /* NOVA */,
+				5DED2D04DB49D4091162647E /* NOVAAppTests */,
+				4DC9AB8823C15056D9BE3724 /* NOVAUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F667297ED3AB90EAC07798D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = ();
+		};
+		25B7C02526925672442B0E39 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = ();
+		};
+		461F68AA69C2A319ECF82A0D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = ();
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4821909E9BF9E73E471FEA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = (
+				6054F387DD62D3FD3E83DF0D /* AppDelegate.swift in Sources */,
+				1187D9CE0C77178A1879F58F /* AppEnvironment.swift in Sources */,
+				FF8497A050D41A820EF84F32 /* NOVAApp.swift in Sources */,
+				EEB00BA7EE2899A2A6221FA5 /* AIGuardianModel.swift in Sources */,
+				321D7FDD8F040FF758FAB057 /* AppPreferences.swift in Sources */,
+				10DED7DB2CDD0B73252AA8A7 /* Copy.swift in Sources */,
+				5A0A10806510B4E191A47B61 /* DashboardModel.swift in Sources */,
+				7A63F30EB12266D172AB5248 /* LoginItem.swift in Sources */,
+				AE38409C9F05F6881606E61F /* NotificationCopy.swift in Sources */,
+				5D37360DB879D9FE2FA42276 /* NotificationRouter.swift in Sources */,
+				7E148014F0E898676836B89B /* PresetModel.swift in Sources */,
+				7AD54C33D51C82A1868975E7 /* ScheduleDraft.swift in Sources */,
+				1E400A83C219119FA5E1088B /* SessionSetup.swift in Sources */,
+				B50A0C1ED59C68B437E134AA /* SettingsModel.swift in Sources */,
+				706BFDE8DE19453CA4847CCD /* AIGuardianView.swift in Sources */,
+				272923E6FFE2FF2B316C792D /* ActiveTicker.swift in Sources */,
+				0A0247755BF55CC6C923A560 /* ActivityView.swift in Sources */,
+				63CA4BA690907C8F3E464A06 /* DashboardView.swift in Sources */,
+				D679523CB0970430C53EEF0F /* MainWindow.swift in Sources */,
+				0B013DD19075B7123B30B432 /* MenuBarContent.swift in Sources */,
+				8A59F0AD7CA276E11827CB7C /* PresetsView.swift in Sources */,
+				EC1B13967CF6C38AC9DF55B2 /* SchedulingView.swift in Sources */,
+				F5F0D80D9B2F5A28F3D827B8 /* SessionDial.swift in Sources */,
+				3EDA5C64843C290DE2F7DA26 /* SettingsView.swift in Sources */,
+			);
+		};
+		BDA9E329ACCE0E746140CA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = (
+				B7C738F766EEF59218FC96A2 /* AppEnvironmentTests.swift in Sources */,
+				D5130C8D4641F8D4A4DB609C /* AppPreferencesTests.swift in Sources */,
+				9CAB5ABBDE2841ECA553DB75 /* DashboardModelTests.swift in Sources */,
+				00BE6690002B9A292B6CACA3 /* DashboardSnapshotTests.swift in Sources */,
+				645966670D8C2880CBAA2515 /* FeatureModelTests.swift in Sources */,
+				E2FA980037437DDA7DE20841 /* FormattingTests.swift in Sources */,
+				AA5BACC49E8B004710FAC663 /* ManualAssertionFailureTests.swift in Sources */,
+				443C777252E595BB330F9A49 /* NotificationRouterTests.swift in Sources */,
+				65F8E06FE3695CF1E1D42BB0 /* PopoverAndDialTests.swift in Sources */,
+				07ED5694245F0C9457355075 /* PopoverPresetTests.swift in Sources */,
+				8715583A7E3F5D8CC48DF107 /* RenderingTests.swift in Sources */,
+				037BC7DE3FD6CC946182C306 /* SessionSetupTests.swift in Sources */,
+				7867DB8EB945AB12269074A2 /* SettingsModelTests.swift in Sources */,
+				77275815B8B621A07C93373E /* TestDoubles.swift in Sources */,
+				1C23DA87D9357E5A92E4C1CE /* TimelineDraftTests.swift in Sources */,
+			);
+		};
+		43A4BB43995D71C3E32F34FE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			runOnlyForDeploymentPostprocessing = 0;
+			files = (
+				8D17D5CCBC2A00B6ED8824A0 /* NOVAUITests.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		19B99D484993B4352A38EE7E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3435DDA2687639586BF0B70 /* NOVA */;
+			targetProxy = 442D136F2CCA8363379B51AC /* PBXContainerItemProxy */;
+		};
+		5546B083C62295A70B6E5DAC /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3435DDA2687639586BF0B70 /* NOVA */;
+			targetProxy = 195DCDB5D95D6573DC520651 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		969595A508627F35A110362C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				COPY_PHASE_STRICT_PERMISSIONS = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				ENABLE_TESTABILITY = YES;
+			};
+			name = Debug;
+		};
+		C0DD1C3E4BFC124D878FE440 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/NOVA.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Jackson Alamo";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jacksonbusiness.nova;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		B1F05F06510EE3683971BC0B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jacksonbusiness.nova.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NOVA.app/Contents/MacOS/NOVA";
+			};
+			name = Debug;
+		};
+		4BD8BBB6BCA44D782BF07C0E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jacksonbusiness.nova.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = NOVA;
+			};
+			name = Debug;
+		};
+		4C95F91A6D5CD87BB5DB8FDD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				COPY_PHASE_STRICT_PERMISSIONS = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		699FCDBED06EC64C8A6B513F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = App/NOVA.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Copyright © 2026 Jackson Alamo";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jacksonbusiness.nova;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+			};
+			name = Release;
+		};
+		D7748B0D11C986601399B73D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jacksonbusiness.nova.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NOVA.app/Contents/MacOS/NOVA";
+			};
+			name = Release;
+		};
+		FC5294E7D8BC38475DBC824D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jacksonbusiness.nova.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = NOVA;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5505F9AF814A7F0992DE2402 /* Build configuration list for PBXNativeTarget "NOVA" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DD1C3E4BFC124D878FE440 /* Debug */,
+				699FCDBED06EC64C8A6B513F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E5A230C5C352779E4F6499D2 /* Build configuration list for PBXNativeTarget "NOVAAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1F05F06510EE3683971BC0B /* Debug */,
+				D7748B0D11C986601399B73D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		21B87CF1F142C5218F838559 /* Build configuration list for PBXNativeTarget "NOVAUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4BD8BBB6BCA44D782BF07C0E /* Debug */,
+				FC5294E7D8BC38475DBC824D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "NOVA" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				969595A508627F35A110362C /* Debug */,
+				4C95F91A6D5CD87BB5DB8FDD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		2F6BC13275D2F0A465A84047 /* XCLocalSwiftPackageReference "Packages/NOVAKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NOVAKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8B82DCF12665A770C88720BC /* NOVACore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F6BC13275D2F0A465A84047 /* XCLocalSwiftPackageReference "Packages/NOVAKit" */;
+			productName = NOVACore;
+		};
+		430CF810F34CD7ABDFD7E362 /* NOVASystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F6BC13275D2F0A465A84047 /* XCLocalSwiftPackageReference "Packages/NOVAKit" */;
+			productName = NOVASystem;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
