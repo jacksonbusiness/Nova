@@ -27,6 +27,7 @@ final class AppEnvironment {
     let guardian: AIGuardianModel
     let powerLog: ActivityLog<PowerActivityEntry>
     let notifications: NotificationRouter
+    let lidClosed: LidClosedModel
 
     let activityProvider: any ActivityProviding
     let readPowerState: @MainActor () -> PowerState
@@ -40,7 +41,8 @@ final class AppEnvironment {
         readPowerState: @escaping @MainActor () -> PowerState,
         preferences: AppPreferences,
         loginItem: LoginItemControlling,
-        notificationCenter: NotificationCenterClient = InMemoryNotificationCenter()
+        notificationCenter: NotificationCenterClient = InMemoryNotificationCenter(),
+        lidSystem: LidClosedSystem = LidClosedSystem(runner: InertCommandRunner())
     ) {
         let coordinator = AssertionCoordinator(activity: activityProvider)
         let notificationManager = NotificationManager(
@@ -101,6 +103,7 @@ final class AppEnvironment {
         self.preferences = preferences
         self.powerLog = powerLog
         self.notifications = notifications
+        self.lidClosed = LidClosedModel(system: lidSystem, preferences: preferences)
         self.activityProvider = activityProvider
         self.readPowerState = readPowerState
         let dashboard = DashboardModel(controller: controller, readPowerState: readPowerState, preferences: preferences)
@@ -121,7 +124,10 @@ final class AppEnvironment {
                 scheduleManager?.handleSystemDidWake()
                 dashboard?.notePowerChanged()
             },
-            onWillTerminate: { [weak controller] in controller?.handleApplicationWillTerminate() },
+            onWillTerminate: { [weak controller, weak lidClosed] in
+                controller?.handleApplicationWillTerminate()
+                lidClosed?.terminate()
+            },
             onClockOrTimeZoneChange: { [weak scheduleManager] in scheduleManager?.handleClockOrTimeZoneChange() }
         )
         self.powerSourceObserver = PowerSourceObserver(
@@ -169,7 +175,8 @@ final class AppEnvironment {
             readPowerState: { PowerSourceReader.currentState() },
             preferences: AppPreferences(defaults: .standard),
             loginItem: MainAppLoginItem(),
-            notificationCenter: SystemNotificationCenter()
+            notificationCenter: SystemNotificationCenter(),
+            lidSystem: LidClosedSystem()
         )
     }
 

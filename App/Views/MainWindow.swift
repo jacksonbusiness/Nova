@@ -44,7 +44,14 @@ struct MainWindow: View {
         } detail: {
             switch selection ?? .overview {
             case .overview:
-                ScrollView { DashboardView(model: environment.dashboard) }
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 20) {
+                        DashboardView(model: environment.dashboard)
+                        LidClosedView(model: environment.lidClosed)
+                            .padding(.horizontal, 24)
+                            .padding(.bottom, 24)
+                    }
+                }
             case .scheduling:
                 SchedulingView(manager: environment.scheduleManager)
             case .presets:

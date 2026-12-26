@@ -2,11 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- App Sandbox is required. Validated: activities, power reads, and sandbox denial of sockets
-         all behave as designed under this entitlement set (docs/TECHNICAL_VALIDATION.md, 3.7). -->
-    <key>com.apple.security.app-sandbox</key>
-    <true/>
-    <!-- Deliberately absent: com.apple.security.network.client and network.server.
-         NOVA makes no network connections. -->
+    <!-- NOVA is distributed unsigned by an Apple Developer account and runs without the App Sandbox.
+         Lid-closed mode needs to run sudo with a rule the user installs, and the sandbox forbids that.
+         NOVA still makes no network connections. There is deliberately no network entitlement. -->
 </dict>
 </plist>

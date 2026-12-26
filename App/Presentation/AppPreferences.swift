@@ -20,6 +20,7 @@ final class AppPreferences {
         static let guardianMode = "guardian.mode"
         static let notifications = "notifications.preferences"
         static let batteryWarning = "battery.warning"
+        static let lidBatteryThreshold = "lid.batteryThreshold"
     }
 
     private let defaults: UserDefaults
@@ -99,6 +100,15 @@ final class AppPreferences {
     var notificationPreferences: NotificationPreferences {
         get { decode(NotificationPreferences.self, forKey: Key.notifications) ?? NotificationPreferences() }
         set { encode(newValue, forKey: Key.notifications) }
+    }
+
+    /// Lid-closed mode turns off at or below this charge while on battery.
+    var lidBatteryThreshold: Int {
+        get {
+            let stored = defaults.object(forKey: Key.lidBatteryThreshold) as? Int ?? LidClosed.defaultBatteryThreshold
+            return min(max(stored, LidClosed.batteryThresholdRange.lowerBound), LidClosed.batteryThresholdRange.upperBound)
+        }
+        set { defaults.set(min(max(newValue, LidClosed.batteryThresholdRange.lowerBound), LidClosed.batteryThresholdRange.upperBound), forKey: Key.lidBatteryThreshold) }
     }
 
     var batteryWarning: BatteryWarningSettings {

@@ -71,6 +71,18 @@
 			isa = PBXBuildFile;
 			fileRef = FED223970AACC3660A700E68 /* FormattingTests.swift */;
 		};
+		D1AE4C3D3C656DE6385BB1CE /* LidClosedModel.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 53078B65755FB708672C2160 /* LidClosedModel.swift */;
+		};
+		72046BB80FB49249F715F12D /* LidClosedModelTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 0A50EA091A178FB5753CAA68 /* LidClosedModelTests.swift */;
+		};
+		FB1CC1CC66BC1131B90BA259 /* LidClosedView.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 5D1F46CC3BA86E9F6AFB84A9 /* LidClosedView.swift */;
+		};
 		7A63F30EB12266D172AB5248 /* LoginItem.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 167ED79BAC98D7DF4D0A476B /* LoginItem.swift */;
@@ -289,6 +301,24 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = FormattingTests.swift;
+			sourceTree = "<group>";
+		};
+		53078B65755FB708672C2160 /* LidClosedModel.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LidClosedModel.swift;
+			sourceTree = "<group>";
+		};
+		0A50EA091A178FB5753CAA68 /* LidClosedModelTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LidClosedModelTests.swift;
+			sourceTree = "<group>";
+		};
+		5D1F46CC3BA86E9F6AFB84A9 /* LidClosedView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LidClosedView.swift;
 			sourceTree = "<group>";
 		};
 		167ED79BAC98D7DF4D0A476B /* LoginItem.swift */ = {
@@ -521,6 +551,7 @@
 				B32B3310291319773916C923 /* DashboardSnapshotTests.swift */,
 				C72B34C74951158265223DDC /* FeatureModelTests.swift */,
 				FED223970AACC3660A700E68 /* FormattingTests.swift */,
+				0A50EA091A178FB5753CAA68 /* LidClosedModelTests.swift */,
 				7BEBC12EC59468041A7D1DFF /* ManualAssertionFailureTests.swift */,
 				3103595A0FD253791B1E53B8 /* NotificationRouterTests.swift */,
 				EA978E294E3FD433EA6507A3 /* PopoverAndDialTests.swift */,
@@ -541,6 +572,7 @@
 				935AD54EDCAC40F3B3484501 /* AppPreferences.swift */,
 				4532CAE8D3F8223BF960975E /* Copy.swift */,
 				88BA4195EA2BB94CE7BB5513 /* DashboardModel.swift */,
+				53078B65755FB708672C2160 /* LidClosedModel.swift */,
 				167ED79BAC98D7DF4D0A476B /* LoginItem.swift */,
 				12AD42F403B270CF566F9B96 /* NotificationCopy.swift */,
 				19D49CCDFD236F3047C05C94 /* NotificationRouter.swift */,
@@ -577,6 +609,7 @@
 				A370B42C3BE82905AD7B2807 /* ActivityView.swift */,
 				C8B5C318BB4E0DCA984BA3CF /* AIGuardianView.swift */,
 				37220FE51890B8466F61FB33 /* DashboardView.swift */,
+				5D1F46CC3BA86E9F6AFB84A9 /* LidClosedView.swift */,
 				5B7A49D29F525192BA83DFF8 /* MainWindow.swift */,
 				FC1BF72DFA5E3507F57C2DBF /* MenuBarContent.swift */,
 				430F4C433AD9422272CCBCF5 /* PresetsView.swift */,
@@ -722,6 +755,7 @@
 				321D7FDD8F040FF758FAB057 /* AppPreferences.swift in Sources */,
 				10DED7DB2CDD0B73252AA8A7 /* Copy.swift in Sources */,
 				5A0A10806510B4E191A47B61 /* DashboardModel.swift in Sources */,
+				D1AE4C3D3C656DE6385BB1CE /* LidClosedModel.swift in Sources */,
 				7A63F30EB12266D172AB5248 /* LoginItem.swift in Sources */,
 				AE38409C9F05F6881606E61F /* NotificationCopy.swift in Sources */,
 				5D37360DB879D9FE2FA42276 /* NotificationRouter.swift in Sources */,
@@ -733,6 +767,7 @@
 				272923E6FFE2FF2B316C792D /* ActiveTicker.swift in Sources */,
 				0A0247755BF55CC6C923A560 /* ActivityView.swift in Sources */,
 				63CA4BA690907C8F3E464A06 /* DashboardView.swift in Sources */,
+				FB1CC1CC66BC1131B90BA259 /* LidClosedView.swift in Sources */,
 				D679523CB0970430C53EEF0F /* MainWindow.swift in Sources */,
 				0B013DD19075B7123B30B432 /* MenuBarContent.swift in Sources */,
 				8A59F0AD7CA276E11827CB7C /* PresetsView.swift in Sources */,
@@ -752,6 +787,7 @@
 				00BE6690002B9A292B6CACA3 /* DashboardSnapshotTests.swift in Sources */,
 				645966670D8C2880CBAA2515 /* FeatureModelTests.swift in Sources */,
 				E2FA980037437DDA7DE20841 /* FormattingTests.swift in Sources */,
+				72046BB80FB49249F715F12D /* LidClosedModelTests.swift in Sources */,
 				AA5BACC49E8B004710FAC663 /* ManualAssertionFailureTests.swift in Sources */,
 				443C777252E595BB330F9A49 /* NotificationRouterTests.swift in Sources */,
 				65F8E06FE3695CF1E1D42BB0 /* PopoverAndDialTests.swift in Sources */,

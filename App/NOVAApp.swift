@@ -1,4 +1,5 @@
 import AppKit
+import NOVASystem
 import SwiftUI
 
 /// Application entry point. Creates the composition root once, starts lifecycle observation, and
@@ -10,6 +11,10 @@ struct NOVAApp: App {
     private let environment: AppEnvironment
 
     init() {
+        // Watchdog mode: the LaunchAgent runs one pass that restores sleep if NOVA stopped while it was on.
+        if LidWatchdogInvocation.runIfRequested(arguments: CommandLine.arguments) {
+            exit(0)
+        }
         let environment = AppEnvironment.live()
         environment.startObserving()
         self.environment = environment
