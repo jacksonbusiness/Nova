@@ -69,9 +69,10 @@ NOVA contains a Claude Code adapter for the documented hook format. **No agent i
 
 Use it only with the Mac ventilated and, ideally, on power. A closed laptop in a bag can overheat.
 
-1. Turn on **Keep awake with the lid closed** in the Overview.
-2. The first time, NOVA shows a setup screen that says what it will change. Then macOS asks for your administrator password. NOVA never sees the password.
-3. After setup, the switch needs no password.
+1. Turn on **Keep awake with the lid closed** in the Overview. If you start a keep-awake session before setting this up, NOVA stops and asks: set up lid-closed protection, start without it, or cancel. Starting without it keeps the Mac awake with the lid open only. Closing the lid will let it sleep.
+2. Check the status line in the Overview. It reads **Lid-closed protection is ON** only when macOS reports that sleep is disabled.
+3. The first time, NOVA shows a setup screen that says what it will change. Press **Continue to macOS Prompt**. macOS then asks for your login password. Type it and press OK. NOVA never sees the password.
+4. After setup, the switch needs no password.
 
 **Time limit.** The default is 8 hours. You can choose 1, 2, 4, 8, or 12 hours, or **No limit**. When the limit is reached, sleep comes back on even if the lid is still closed. The time asleep counts toward the limit.
 

@@ -60,6 +60,33 @@ Status words mean:
 - Delivery of a notification in a live session, and of the crash notice after the next launch.
 - Behaviour across macOS updates.
 
+### Field failure and diagnosis (26 December 2026)
+
+A real test on the developer's Mac: `while true; do date; sleep 10; done` with the lid closed. The log had gaps of about 1.5 and 2 minutes.
+
+**Root cause: lid-closed protection was never active.** The one-time setup had not been run, so `/etc/sudoers.d/nova-lid` did not exist and `pmset -a disablesleep` was never set. Without it, closing the lid sleeps the Mac. The keep-awake session holds ordinary idle-sleep assertions, and those do not stop clamshell sleep.
+
+Evidence, read without changing any setting:
+
+- `/etc/sudoers.d/nova-lid` absent; `sudo -n -l /usr/bin/pmset -a disablesleep 1` asks for a password.
+- `pmset -g` reported `SleepDisabled 0`.
+- The watchdog LaunchAgent was not loaded, and no heartbeat or pending-notice file existed.
+- `pmset -g log` at 09:10:07 and 09:15:21 shows `Entering Sleep state due to 'Clamshell Sleep'`, and each gap ends with a wake from the lid. Other sleeps in the window were maintenance sleeps.
+- The running NOVA process was the Debug build from the current `main` code.
+
+**Why it looked on.** Nothing in the interface said plainly that protection was off. A running keep-awake session looked like protection.
+
+**Fixed in code (not yet checked on hardware).**
+
+- A single protection state (`not set up`, `ready but off`, `active`, `unverified`). It reads `active` only when macOS confirms that sleep is disabled.
+- Starting a keep-awake session while protection is not set up stops at a dialog: set it up, start without it, or cancel. Presets go through the same check. Tests and UI tests are not affected.
+- The protection status shows in the Overview, next to the switch, and in the menu bar popover.
+- The status is polled from macOS every 10 seconds while the window is open.
+
+**Not explained.** The "display may sleep" run that seemed fine. The power log does not show what was different in that run. It needs to be checked again after setup.
+
+**What remains.** Setup itself needs the administrator password, which NOVA does not see. Until setup is done, closing the lid will sleep the Mac. The steps are in USER_GUIDE.md.
+
 ## AI Guardian: Claude Code hook (on `wip/guardian-claude-hook`)
 
 **Built.** Commit `896e495` on the WIP branch. It contains:
