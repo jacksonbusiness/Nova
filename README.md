@@ -7,13 +7,14 @@ NOVA is a native macOS application written in Swift and SwiftUI, targeting macOS
 ## Principles
 
 - **Native first.** Swift and SwiftUI, built on supported Apple APIs only.
-- **Honest about platform limits.** NOVA does not override, bypass, or modify macOS closed-lid sleep behavior, and nothing in this project should claim that it can. See [docs/PLATFORM_CONSTRAINTS.md](docs/PLATFORM_CONSTRAINTS.md).
+- **Honest about platform limits.** NOVA cannot keep a closed Mac awake except through its experimental, opt-in lid-closed mode, which uses an undocumented `pmset` setting and a one-time administrator approval. Nothing in this project should claim more than that. See [docs/PLATFORM_CONSTRAINTS.md](docs/PLATFORM_CONSTRAINTS.md).
 - **Private by default.** No network access, no telemetry. See [docs/PRIVACY.md](docs/PRIVACY.md).
 - **Production quality.** Tested, documented, and reviewed before merge.
 
 ## Requirements
 
 - macOS 14.0 or later (deployment target)
+- NOVA is distributed without an Apple Developer ID, so macOS shows an "unidentified developer" warning. Open it with Control-click › Open the first time.
 - Xcode 27.3 or later for local builds (full Xcode, not Command Line Tools alone). CI is pinned to Xcode 26.6 on macOS 26; that pin has not been run yet. See [docs/TESTING.md](docs/TESTING.md).
 
 ## Build and run

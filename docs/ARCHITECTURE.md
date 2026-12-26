@@ -9,7 +9,7 @@
 - Native macOS app in Swift and SwiftUI
 - Deployment target macOS 14 (Sonoma) or later
 - Supported, public Apple APIs only. No private APIs, undocumented IOKit keys, or unsupported entitlements.
-- NOVA does not override, bypass, or modify closed-lid (clamshell) sleep. See [PLATFORM_CONSTRAINTS.md](PLATFORM_CONSTRAINTS.md).
+- Closed-lid keep-awake is an opt-in, experimental mode that uses the undocumented `pmset -a disablesleep` setting (section 2.22). Otherwise NOVA does not change closed-lid behaviour. See [PLATFORM_CONSTRAINTS.md](PLATFORM_CONSTRAINTS.md).
 - Privacy first: no telemetry, no analytics SDKs, no network access.
 - Bundle identifier: `com.jacksonbusiness.nova` (confirmed). Product name: NOVA. Copyright: Jackson Alamo, 2026.
 
@@ -426,6 +426,22 @@ Events reach the notifications through `NotificationRouter` (app layer): `Sessio
 **Dock reopen.** `AppDelegate` (app layer) implements `applicationShouldHandleReopen`, which calls the main window's `openWindow` action. That action is captured by `MainWindow` itself, not by the menu bar. `applicationShouldTerminateAfterLastWindowClosed` returns false, so closing the window leaves the menu bar item and any session running. The earlier menu bar workaround for launch-time presentation has been removed. The root cause of the launch-time absence is not identified (FEATURES.md).
 
 **Settings.** Notification switches, the low-battery warning threshold and repeat option, and the permission status are in Settings. They are stored in `AppPreferences` as JSON. The system remains the source of truth for permission.
+
+### 2.22 Lid-closed keep-awake (experimental, owner decision)
+
+**Mechanism.** `pmset -a disablesleep 1` keeps the Mac awake with the lid closed, and `0` restores sleep. The setting is undocumented by `pmset(1)`, and it appears in `pmset -g` as `SleepDisabled`. `LidClosedSystem` (NOVASystem) reads it with `pmset -g`, which needs no privilege, and sets it with `sudo -n /usr/bin/pmset -a disablesleep N`, which the rule allows.
+
+**Privilege.** `LidAdminScript.install` builds a fixed script that writes `/etc/sudoers.d/nova-lid`, checks it with `visudo -cf` before installing it, installs it root-owned with mode 0440, and checks the whole configuration with `visudo -c`, removing the file if that fails. The script is embedded as base64 and run through `osascript ... with administrator privileges`, so macOS shows its own prompt and NOVA never receives the password. The only variable is the user name, which `LidClosed.isValidUserName` checks first. `LidAdminScript.remove` resets the setting to 0 and deletes the rule.
+
+**Rules.** `LidClosed` (NOVACore, pure) holds the exact sudo arguments, the parser, the sudoers text, the stop rules (battery at or below the limit, or on battery with no reading; serious or critical thermal state), and the watchdog decision.
+
+**Safety.** `LidClosedModel` (app layer) is the only place that turns the mode on or off. It turns off at the battery limit or on heat (checked every 15 s), on quit (synchronously, in the will-terminate path), and it restores a stale value at launch. A heartbeat file is written while the mode is on. A LaunchAgent (`--lid-watchdog`, every 60 s) restores sleep when the heartbeat is more than 90 s old, which covers a crash. Turning it on checks the permission first and opens the setup sheet when it is missing. Setup and removal run off the main actor, so the window stays responsive during the prompt.
+
+**Sandbox.** The App Sandbox is off, because the sudo rule cannot be used from a sandbox. The entitlements file is empty, apart from a comment. NOVA still has no network entitlement.
+
+**Tests.** Pure rules, parsing, and generated text (NOVACore); the system layer with a fake runner, including `sh -n` and `visudo -cf` on the generated text (NOVASystem); the model with a scripted runner that decodes the admin script (app). None of them runs a real command as root.
+
+**Not verified.** The admin prompt and the rule on a real Mac; whether `disablesleep` keeps a closed Mac awake; the watchdog under launchd; behaviour across macOS updates.
 
 ## 6. Next steps
 

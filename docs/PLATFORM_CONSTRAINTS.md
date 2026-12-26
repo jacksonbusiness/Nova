@@ -4,10 +4,10 @@ This document records what NOVA can and cannot do on macOS 14 and later, and how
 
 ## 1. Hard rules
 
-1. **Supported APIs only.** Use public Apple frameworks and documented system behavior. No private frameworks, private selectors, undocumented IOKit or IORegistry keys, kernel extensions, or techniques that depend on undocumented behavior.
-2. **No closed-lid sleep override.** NOVA does not override, bypass, disable, or modify closed-lid (clamshell) sleep. Do not write code, docs, UI text, or marketing copy that claims or implies otherwise.
+1. **Supported APIs only, with one owner-approved exception.** Use public Apple frameworks and documented system behavior. No private frameworks, private selectors, undocumented IOKit or IORegistry keys, kernel extensions, or techniques that depend on undocumented behavior. **Exception (owner decision, lid-closed mode):** lid-closed keep-awake sets `pmset -a disablesleep`, which `pmset(1)` does not document. It is opt-in, labelled as undocumented in the app and docs, and it can stop working in any macOS update. See rule 2.
+2. **Closed-lid keep-awake is opt-in and experimental.** Owner decision, superseding the earlier rule against closed-lid overrides: NOVA can keep a Mac awake with the lid closed by setting `pmset -a disablesleep` through one administrator-approved sudo rule that allows exactly two commands. NOVA turns it off when the battery reaches the user's limit, when the Mac gets hot, when NOVA quits, and (through a watchdog) after a crash. It is not a guarantee: macOS may refuse, the setting is undocumented, and the behaviour on each Mac must be checked physically (section 8). Never describe it as always-on, or as working without the rule.
 3. **No misleading claims.** Every feature description must match what the app does on supported macOS versions. Describe requests to the system, not guarantees about the outcome.
-4. **No system settings changes.** NOVA does not write Energy settings, `pmset` values, or other system preferences.
+4. **Limited system changes.** NOVA writes no Energy settings and no other system preferences. The one exception is `pmset -a disablesleep` for lid-closed mode (rule 2), applied only while the user has it on, and restored to 0 whenever it is turned off.
 5. **Deployment target: macOS 14 or later.**
 
 ## 2. What macOS guarantees and does not guarantee
@@ -50,7 +50,7 @@ Evidence and limits are in [TECHNICAL_VALIDATION.md](TECHNICAL_VALIDATION.md).
 | Closed-lid requirement explanation | Achievable (text only), source not verified | Static, reviewed copy | See section 4. Does not detect or control the lid. |
 | Showing current lid (clamshell) state | **Not achievable** | No public API reports lid state. The IORegistry key is undocumented and is forbidden. | Not built. Requires your approval to omit (see the architecture document). |
 | Keeping a closed Mac awake | **Not achievable** | Not supported by any public API | Not built, and must not be promised. |
-| Changing Energy settings or `pmset` | **Not achievable within rules** | Not offered as a supported public API for this purpose | Out of scope. |
+| Changing Energy settings or `pmset` | **Limited** | Only `pmset -a disablesleep` for lid-closed mode (section 8). No other Energy setting is written. | See rules 2 and 4. |
 
 ## 4. Closed-lid requirement explanation
 
@@ -84,7 +84,7 @@ If you believe a planned feature would violate these rules, raise it in an issue
 | Keep the display on | `ProcessInfo` activity with the display option | macOS may still turn the display off for its own reasons. |
 | Schedule times | Local calendar and time zone; clock and time-zone change notifications | Clock changes apply on the next reconciliation. |
 | Wake a sleeping or shut-down Mac | **Not supported** | An application cannot wake or power on a Mac. NOVA does not claim otherwise. |
-| Override closed-lid sleep | **Not supported** | Closed-lid behaviour is controlled by macOS. |
+| Keep awake with the lid closed | **Experimental, opt-in** | Undocumented `pmset -a disablesleep` through one admin-approved sudo rule (exactly two commands). Turns off at the battery limit, on heat, on quit, and by watchdog after a crash. | Not verified on hardware yet. macOS may refuse or change the setting. See rule 2. |
 | Override critically low battery, thermal protection, or a user's Sleep command | **Not supported** | Assertions do not override these. |
 | Dock click and reopen | Achievable (public AppKit API), partly verified | `NSApplicationDelegate.applicationShouldHandleReopen(_:hasVisibleWindows:)` reopens the main window; `applicationShouldTerminateAfterLastWindowClosed` returns false | Verified by scripting a reopen request against the running app. Not verified inside XCUITest. |
 | Low-battery warnings | Achievable (IOPS, already used), rule unit-tested | Power-source reading and a periodic check, plus the existing power-change notification | Reads battery state only. Not verified against a real discharge. |
@@ -96,3 +96,14 @@ If you believe a planned feature would violate these rules, raise it in an issue
 
 - **Claude Code:** a documented `PreToolUse` hook (Claude Code hooks reference, code.claude.com/docs/en/hooks). NOVA implements the request and response format and classification. The transport is not built.
 - **OpenAI Codex and Cursor:** see the research note in FEATURES.md. Nothing is implemented for either.
+
+## 8. Lid-closed mode (owner decision, experimental)
+
+This section records the owner's decision to add lid-closed keep-awake, which supersedes the earlier rules 2 and 4 for this one feature.
+
+- **Mechanism:** `pmset -a disablesleep 1` and `0`, which `pmset(1)` does not document. It appears in `pmset -g` as `SleepDisabled`.
+- **Privilege:** one-time installation of `/etc/sudoers.d/nova-lid` (root-owned, mode 0440) after the macOS administrator prompt. It is checked with `visudo -cf` before install and `visudo -c` after. It allows exactly `/usr/bin/pmset -a disablesleep 1` and `/usr/bin/pmset -a disablesleep 0` for the current user, with no password.
+- **Password:** NOVA never receives it. macOS's own prompt, via `osascript ... with administrator privileges`, handles it.
+- **Safety:** battery limit (default 20%, 5–50%), serious or critical thermal state, quit, a heartbeat file, and a LaunchAgent watchdog (`--lid-watchdog`, every 60 s) that restores sleep when the heartbeat is more than 90 s old.
+- **Not verified:** the admin prompt and rule on a real Mac, a closed-lid test on any hardware, the watchdog under launchd, and whether `disablesleep` keeps every Mac awake with the lid closed.
+

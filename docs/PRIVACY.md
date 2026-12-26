@@ -31,3 +31,11 @@ Disabled by default. Turning it on is always a deliberate action. While it is of
 ## Deleting data
 
 Clear the history in Activity. Delete schedules and custom presets in their sections. Turn notifications off in Settings. Removing the app removes its preferences; macOS removes notifications when the app is deleted.
+
+## Lid-closed mode
+
+- NOVA writes two local files: a heartbeat timestamp in `~/Library/Application Support/NOVA/lid-heartbeat` while the mode is on, and a LaunchAgent file in `~/Library/LaunchAgents/` after you set it up. Both are removed when you remove the permission.
+- The sudo rule in `/etc/sudoers.d/nova-lid` records only your user name and the two commands it allows.
+- The mode reads the battery level, the thermal state, and the `pmset -g` setting on your Mac. None of it leaves the Mac.
+- NOVA has no network entitlement, and the app is no longer sandboxed. Nothing in the app sends data off the Mac.
+

@@ -60,7 +60,25 @@ NOVA contains a Claude Code adapter for the documented hook format. **No agent i
 
 ## Limits you should know
 
-- **Closed lid:** macOS decides what happens when a laptop lid closes. NOVA cannot override this. Keep the lid open, or connect power and an external display, as Apple describes.
+- **Closed lid:** by default macOS sleeps the Mac when the lid closes, and NOVA does not change that. Lid-closed mode (below) is an experimental option that asks macOS to stay awake with the lid closed. It is not guaranteed, and it relies on a setting Apple does not document.
 - **Shut-down Mac:** NOVA cannot start a Mac that is off.
 - **Sleep and assertions:** an assertion asks macOS not to sleep. It does not override a user's Sleep command, critically low battery, or thermal protection.
 - **Notification delivery:** NOVA's notifications depend on macOS permission and your Notification settings. NOVA cannot tell whether a banner was actually shown.
+
+## Lid-closed mode (experimental)
+
+Use it only with the Mac ventilated and, ideally, on power. A closed laptop in a bag can overheat.
+
+1. Turn on **Keep awake with the lid closed** in the Overview.
+2. The first time, NOVA explains what it will change and asks macOS for your administrator password. NOVA never sees the password.
+3. After setup, the switch needs no password.
+
+NOVA turns sleep back on automatically when the battery reaches the limit you set (default 20%, adjustable 5–50%), when the Mac gets hot, and when NOVA quits. If NOVA crashes, a watchdog restores sleep within about two minutes.
+
+To remove it, press **Remove Permission** in the same section. Or, in Terminal:
+
+```
+sudo rm /etc/sudoers.d/nova-lid
+sudo pmset -a disablesleep 0
+```
+

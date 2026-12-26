@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Experimental, opt-in lid-closed keep-awake through one admin-approved sudo rule (`pmset -a disablesleep`, undocumented by Apple). Battery and heat safety, quit and watchdog restoration, and a setup screen. See PLATFORM_CONSTRAINTS.md section 8.
+
+### Changed
+- The App Sandbox is off (owner decision), so the sudo rule can be installed. NOVA still has no network entitlement.
+
+### Added
 
 - Project foundation: README, MIT license, contribution guidelines, security policy, architecture status, platform constraints, development workflow, issue and pull request templates, `.gitignore`, and `.editorconfig`.
 - Technical validation of keep-awake, cleanup, power-state, battery-rule, and sandbox behavior, with reproducible scripts (`Validation/`).
