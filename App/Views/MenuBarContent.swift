@@ -30,6 +30,7 @@ struct MenuBarPopover: View {
     let model: DashboardModel
     let schedules: ScheduleManager
     let presets: PresetModel
+    let lid: LidClosedModel
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
@@ -37,6 +38,8 @@ struct MenuBarPopover: View {
             let snapshot = model.snapshot()
             VStack(alignment: .leading, spacing: 16) {
                 header(snapshot)
+
+                lidStatus
 
                 SessionDial(snapshot: snapshot, diameter: 150)
                     .frame(maxWidth: .infinity)
@@ -83,6 +86,24 @@ struct MenuBarPopover: View {
                 .background(snapshot.isActive ? AnyShapeStyle(.tint.opacity(0.18)) : AnyShapeStyle(.quaternary), in: Capsule())
                 .foregroundStyle(snapshot.isActive ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                 .accessibilityIdentifier("popoverStatus")
+        }
+    }
+
+    /// Whether closing the lid keeps the Mac awake, in one plain line. Points to the window when a start is waiting.
+    @ViewBuilder
+    private var lidStatus: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(lid.protection.message)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(lid.protection.isProtecting ? AnyShapeStyle(.green) : AnyShapeStyle(.orange))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("popoverLidStatus")
+            if model.lidDecisionPending {
+                Text("Start is waiting. Open NOVA to set up lid-closed protection or start without it.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 

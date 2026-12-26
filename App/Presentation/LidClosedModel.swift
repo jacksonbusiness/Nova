@@ -27,6 +27,12 @@ final class LidClosedModel {
     private(set) var message: String?
     /// Shown before the macOS administrator prompt. Presented by a turn on, when the permission is missing.
     var isSetupPresented = false
+    /// What the user can rely on right now. Derived from the rule, the switch, and what macOS reports.
+    var protection: LidClosed.Protection {
+        LidClosed.protection(permissionInstalled: permissionInstalled, modeOn: isActive,
+                             systemReportsDisabled: systemSleepDisabled)
+    }
+
     /// True while a setup or removal is waiting for the administrator prompt.
     private(set) var isBusy = false
 

@@ -65,6 +65,39 @@ public enum LidClosed {
         """
     }
 
+    /// What the user can rely on right now. Only `active` means closing the lid keeps the Mac awake, and that needs
+    /// macOS to confirm the setting, not just NOVA's own switch.
+    public enum Protection: Equatable, Sendable {
+        case notSetUp
+        case readyOff
+        case active
+        /// NOVA's switch is on, but macOS does not report sleep as disabled, or cannot be read.
+        case unverified
+
+        /// One plain sentence for the user.
+        public var message: String {
+            switch self {
+            case .notSetUp:
+                "Lid-closed protection is not set up. Closing the lid will let this Mac sleep."
+            case .readyOff:
+                "Lid-closed protection is set up but off. Closing the lid will let this Mac sleep."
+            case .active:
+                "Lid-closed protection is ON. macOS reports sleep is disabled, so closing the lid keeps this Mac awake."
+            case .unverified:
+                "Lid-closed protection is switched on in NOVA, but macOS does not report sleep as disabled. Closing the lid may still let this Mac sleep."
+            }
+        }
+
+        public var isProtecting: Bool { self == .active }
+    }
+
+    public static func protection(permissionInstalled: Bool, modeOn: Bool, systemReportsDisabled: Bool?) -> Protection {
+        if modeOn {
+            return systemReportsDisabled == true ? .active : .unverified
+        }
+        return permissionInstalled ? .readyOff : .notSetUp
+    }
+
     /// Thermal states that stop lid-closed mode. These match `ProcessInfo.ThermalState`.
     public enum Thermal: Equatable, Sendable {
         case nominal, fair, serious, critical

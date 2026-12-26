@@ -16,6 +16,12 @@ struct LidClosedView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
+                Text(model.protection.message)
+                    .font(.callout.weight(.semibold))
+                    .foregroundStyle(model.protection.isProtecting ? AnyShapeStyle(.green) : AnyShapeStyle(.orange))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("lidProtectionStatus")
+
                 Toggle("Keep awake with the lid closed", isOn: Binding(
                     get: { model.isActive },
                     set: { on in
@@ -76,9 +82,12 @@ struct LidClosedView: View {
             }
             .padding(4)
         }
-        .onAppear { model.refresh() }
-        .sheet(isPresented: $model.isSetupPresented) {
-            LidSetupSheet(model: model)
+        .task {
+            // Keeps the status honest while the window is open: macOS's own reading is polled, not assumed.
+            while !Task.isCancelled {
+                model.refresh()
+                try? await Task.sleep(for: .seconds(10))
+            }
         }
         .confirmationDialog("Remove lid-closed permission?", isPresented: $confirmRemove) {
             Button("Remove Permission", role: .destructive) {

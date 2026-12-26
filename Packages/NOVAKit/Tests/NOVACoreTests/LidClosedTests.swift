@@ -185,3 +185,32 @@ final class LidClosedTests: XCTestCase {
         XCTAssertEqual(LidClosed.durationPhrase(1), "1 minute")
     }
 }
+
+final class LidProtectionStateTests: XCTestCase {
+    func testWithoutPermissionAndOffTheStateIsNotSetUp() {
+        XCTAssertEqual(LidClosed.protection(permissionInstalled: false, modeOn: false, systemReportsDisabled: false), .notSetUp)
+    }
+
+    func testWithPermissionButOffItIsReadyNotActive() {
+        XCTAssertEqual(LidClosed.protection(permissionInstalled: true, modeOn: false, systemReportsDisabled: false), .readyOff)
+    }
+
+    func testActiveOnlyWhenMacOSReportsSleepDisabled() {
+        XCTAssertEqual(LidClosed.protection(permissionInstalled: true, modeOn: true, systemReportsDisabled: true), .active)
+        XCTAssertTrue(LidClosed.protection(permissionInstalled: true, modeOn: true, systemReportsDisabled: true).isProtecting)
+    }
+
+    func testSwitchOnButMacOSNotConfirmingIsUnverifiedNeverActive() {
+        XCTAssertEqual(LidClosed.protection(permissionInstalled: true, modeOn: true, systemReportsDisabled: false), .unverified)
+        XCTAssertEqual(LidClosed.protection(permissionInstalled: true, modeOn: true, systemReportsDisabled: nil), .unverified)
+        XCTAssertFalse(LidClosed.protection(permissionInstalled: true, modeOn: true, systemReportsDisabled: nil).isProtecting)
+    }
+
+    func testEveryStateHasAPlainMessageThatDoesNotOverclaim() {
+        for state in [LidClosed.Protection.notSetUp, .readyOff, .active, .unverified] {
+            XCTAssertFalse(state.message.isEmpty)
+        }
+        XCTAssertTrue(LidClosed.Protection.notSetUp.message.contains("will let this Mac sleep"))
+        XCTAssertFalse(LidClosed.Protection.unverified.message.contains("keeps this Mac awake"))
+    }
+}

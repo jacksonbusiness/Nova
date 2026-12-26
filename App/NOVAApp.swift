@@ -29,7 +29,7 @@ struct NOVAApp: App {
 
         // `.window` presents a custom SwiftUI popover from the status item, instead of a command menu.
         MenuBarExtra {
-            MenuBarPopover(model: environment.dashboard, schedules: environment.scheduleManager, presets: environment.presets)
+            MenuBarPopover(model: environment.dashboard, schedules: environment.scheduleManager, presets: environment.presets, lid: environment.lidClosed)
         } label: {
             MenuBarLabel(model: environment.dashboard)
         }

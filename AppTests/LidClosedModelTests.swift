@@ -320,5 +320,25 @@ final class LidClosedModelTests: XCTestCase {
         await model.removePermission()
         XCTAssertTrue(restores.isEmpty)
     }
+
+    // MARK: - Protection status
+
+    func testWithPermissionButOffTheStatusIsReadyNotActive() {
+        runner.permission = true
+        let model = makeModel()
+        XCTAssertEqual(model.protection, .readyOff)
+        XCTAssertFalse(model.protection.isProtecting)
+    }
+
+    func testWhenMacOSStopsReportingSleepDisabledTheStatusIsNeverActive() {
+        runner.permission = true
+        let model = makeModel()
+        model.requestOn()
+        XCTAssertEqual(model.protection, .active)
+        runner.sleepDisabled = false
+        model.refresh()
+        XCTAssertEqual(model.protection, .unverified, "NOVA's switch alone is not protection")
+        XCTAssertFalse(model.protection.isProtecting)
+    }
 }
 

@@ -63,6 +63,31 @@ struct MainWindow: View {
             }
         }
         .frame(minWidth: 760, minHeight: 560)
+        .confirmationDialog(
+            "Lid-closed protection is not set up",
+            isPresented: Binding(get: { environment.dashboard.lidDecisionPending },
+                                 set: { if !$0 { environment.dashboard.cancelLidDecision() } }),
+            titleVisibility: .visible
+        ) {
+            Button("Set Up Lid-Closed Protection…") {
+                environment.dashboard.cancelLidDecision()
+                environment.lidClosed.isSetupPresented = true
+            }
+            .accessibilityIdentifier("lidGuardSetUp")
+            Button("Start Without It") {
+                environment.dashboard.startWithoutLidProtection()
+            }
+            .accessibilityIdentifier("lidGuardStartAnyway")
+            Button("Cancel", role: .cancel) {
+                environment.dashboard.cancelLidDecision()
+            }
+        } message: {
+            Text("Closing the lid will let this Mac sleep, even during a keep-awake session. Set it up now, or start without it. Setup asks for your administrator password once, in macOS's own prompt.")
+        }
+        .sheet(isPresented: Binding(get: { environment.lidClosed.isSetupPresented },
+                                    set: { environment.lidClosed.isSetupPresented = $0 })) {
+            LidSetupSheet(model: environment.lidClosed)
+        }
         // Lets the application delegate reopen this window after the user closes it (Dock click, reopen request).
         .onAppear { MainWindowOpener.shared.open = { openWindow(id: "main") } }
     }

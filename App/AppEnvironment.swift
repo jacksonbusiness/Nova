@@ -42,7 +42,8 @@ final class AppEnvironment {
         preferences: AppPreferences,
         loginItem: LoginItemControlling,
         notificationCenter: NotificationCenterClient = InMemoryNotificationCenter(),
-        lidSystem: LidClosedSystem = LidClosedSystem(runner: InertCommandRunner())
+        lidSystem: LidClosedSystem = LidClosedSystem(runner: InertCommandRunner()),
+        guardsLidProtection: Bool = false
     ) {
         let coordinator = AssertionCoordinator(activity: activityProvider)
         let notificationManager = NotificationManager(
@@ -109,6 +110,9 @@ final class AppEnvironment {
         self.activityProvider = activityProvider
         self.readPowerState = readPowerState
         let dashboard = DashboardModel(controller: controller, readPowerState: readPowerState, preferences: preferences)
+        if guardsLidProtection {
+            dashboard.lidProtectionNotSetUp = { lidClosed.protection == .notSetUp }
+        }
         self.dashboard = dashboard
         dashboard.onAssertionFailure = { message in
             powerLog.append(PowerActivityEntry(date: clock.reading.wall, kind: .assertionFailed, message: message))
@@ -179,7 +183,8 @@ final class AppEnvironment {
             preferences: AppPreferences(defaults: .standard),
             loginItem: MainAppLoginItem(),
             notificationCenter: SystemNotificationCenter(),
-            lidSystem: LidClosedSystem()
+            lidSystem: LidClosedSystem(),
+            guardsLidProtection: true
         )
     }
 

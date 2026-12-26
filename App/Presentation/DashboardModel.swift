@@ -158,10 +158,24 @@ final class DashboardModel {
     /// Called when macOS refuses a manual session's power request. The app routes it to history and notifications.
     var onAssertionFailure: ((String) -> Void)?
 
+    /// Reports whether lid-closed protection is not set up. Set by the composition root. Used to stop a keep-awake
+    /// start until the user has chosen: set it up, or start without it.
+    var lidProtectionNotSetUp: () -> Bool = { false }
+    /// True when a start is waiting for the user's choice about lid-closed protection. The window shows a dialog.
+    private(set) var lidDecisionPending = false
+    private var lidDecisionAcknowledged = false
+    private var pendingPresetName: String?
+
     /// Starts a session with the current setup. Validates input first, then asks the controller.
     /// Returns `true` if a session started.
     @discardableResult
     func start() -> Bool {
+        if !isSessionActive && !lidDecisionAcknowledged && lidProtectionNotSetUp() {
+            lidDecisionPending = true
+            return false
+        }
+        lidDecisionAcknowledged = false
+        lidDecisionPending = false
         lastError = nil
         activePresetName = nil
         let duration: SessionDuration
@@ -211,7 +225,26 @@ final class DashboardModel {
         preferences.setup = setup
         let started = start()
         activePresetName = started ? preset.name : nil
+        pendingPresetName = lidDecisionPending ? preset.name : nil
         return started
+    }
+
+    /// The user chose to start without lid-closed protection. Starts the session they asked for.
+    @discardableResult
+    func startWithoutLidProtection() -> Bool {
+        lidDecisionAcknowledged = true
+        let started = start()
+        if started {
+            activePresetName = pendingPresetName
+        }
+        pendingPresetName = nil
+        return started
+    }
+
+    /// The user chose to set up protection first. The start is not carried out.
+    func cancelLidDecision() {
+        lidDecisionPending = false
+        pendingPresetName = nil
     }
 
     func dismissError() {

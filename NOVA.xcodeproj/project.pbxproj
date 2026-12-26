@@ -83,6 +83,10 @@
 			isa = PBXBuildFile;
 			fileRef = 5D1F46CC3BA86E9F6AFB84A9 /* LidClosedView.swift */;
 		};
+		77E66A341A0848DE6A1EFB2D /* LidGuardTests.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = EBED0E44AB885F8F970C9E3C /* LidGuardTests.swift */;
+		};
 		7A63F30EB12266D172AB5248 /* LoginItem.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 167ED79BAC98D7DF4D0A476B /* LoginItem.swift */;
@@ -321,6 +325,12 @@
 			path = LidClosedView.swift;
 			sourceTree = "<group>";
 		};
+		EBED0E44AB885F8F970C9E3C /* LidGuardTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LidGuardTests.swift;
+			sourceTree = "<group>";
+		};
 		167ED79BAC98D7DF4D0A476B /* LoginItem.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -552,6 +562,7 @@
 				C72B34C74951158265223DDC /* FeatureModelTests.swift */,
 				FED223970AACC3660A700E68 /* FormattingTests.swift */,
 				0A50EA091A178FB5753CAA68 /* LidClosedModelTests.swift */,
+				EBED0E44AB885F8F970C9E3C /* LidGuardTests.swift */,
 				7BEBC12EC59468041A7D1DFF /* ManualAssertionFailureTests.swift */,
 				3103595A0FD253791B1E53B8 /* NotificationRouterTests.swift */,
 				EA978E294E3FD433EA6507A3 /* PopoverAndDialTests.swift */,
@@ -788,6 +799,7 @@
 				645966670D8C2880CBAA2515 /* FeatureModelTests.swift in Sources */,
 				E2FA980037437DDA7DE20841 /* FormattingTests.swift in Sources */,
 				72046BB80FB49249F715F12D /* LidClosedModelTests.swift in Sources */,
+				77E66A341A0848DE6A1EFB2D /* LidGuardTests.swift in Sources */,
 				AA5BACC49E8B004710FAC663 /* ManualAssertionFailureTests.swift in Sources */,
 				443C777252E595BB330F9A49 /* NotificationRouterTests.swift in Sources */,
 				65F8E06FE3695CF1E1D42BB0 /* PopoverAndDialTests.swift in Sources */,

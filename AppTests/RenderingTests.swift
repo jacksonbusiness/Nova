@@ -71,7 +71,7 @@ final class RenderingTests: XCTestCase {
         for dark in [false, true] {
             let tag = dark ? "dark" : "light"
             try write(DashboardView(model: idle), named: "dashboard-idle-\(tag)", dark: dark, size: CGSize(width: 480, height: 700), to: directory)
-            try write(MenuBarPopover(model: idle, schedules: harness.environment.scheduleManager, presets: harness.environment.presets), named: "popover-idle-\(tag)", dark: dark, size: CGSize(width: 300, height: 560), to: directory)
+            try write(MenuBarPopover(model: idle, schedules: harness.environment.scheduleManager, presets: harness.environment.presets, lid: harness.environment.lidClosed), named: "popover-idle-\(tag)", dark: dark, size: CGSize(width: 300, height: 560), to: directory)
         }
 
         XCTAssertTrue(idle.start())
@@ -79,7 +79,7 @@ final class RenderingTests: XCTestCase {
         for dark in [false, true] {
             let tag = dark ? "dark" : "light"
             try write(DashboardView(model: idle), named: "dashboard-active-\(tag)", dark: dark, size: CGSize(width: 480, height: 700), to: directory)
-            try write(MenuBarPopover(model: idle, schedules: harness.environment.scheduleManager, presets: harness.environment.presets), named: "popover-active-\(tag)", dark: dark, size: CGSize(width: 300, height: 560), to: directory)
+            try write(MenuBarPopover(model: idle, schedules: harness.environment.scheduleManager, presets: harness.environment.presets, lid: harness.environment.lidClosed), named: "popover-active-\(tag)", dark: dark, size: CGSize(width: 300, height: 560), to: directory)
         }
     }
 }
