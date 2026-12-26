@@ -35,6 +35,12 @@ final class LidClosedModel {
     private let executablePath: String
     private let readPower: @MainActor () -> PowerState
     private let readThermal: @MainActor () -> LidClosed.Thermal
+    private let now: @MainActor () -> ContinuousClock.Instant
+    private let onRestore: @MainActor (LidClosed.RestoreReason) -> Void
+    /// Tells the app why sleep was restored, so it can notify the user. Passed in at creation, so it is set before
+    /// the first check, including the one at launch.
+    /// When lid-closed mode turned on. Monotonic, so time asleep still counts against the limit.
+    private var startedAt: ContinuousClock.Instant?
     private var monitor: Task<Void, Never>?
 
     init(
@@ -42,8 +48,12 @@ final class LidClosedModel {
         preferences: AppPreferences,
         executablePath: String = Bundle.main.executablePath ?? "",
         readPower: @escaping @MainActor () -> PowerState = { PowerSourceReader.currentState() },
-        readThermal: @escaping @MainActor () -> LidClosed.Thermal = { LidClosedModel.currentThermal() }
+        readThermal: @escaping @MainActor () -> LidClosed.Thermal = { LidClosedModel.currentThermal() },
+        now: @escaping @MainActor () -> ContinuousClock.Instant = { ContinuousClock.now },
+        onRestore: @escaping @MainActor (LidClosed.RestoreReason) -> Void = { _ in }
     ) {
+        self.now = now
+        self.onRestore = onRestore
         self.system = system
         self.preferences = preferences
         self.executablePath = executablePath
@@ -59,6 +69,12 @@ final class LidClosedModel {
     var batteryThreshold: Int {
         get { preferences.lidBatteryThreshold }
         set { preferences.lidBatteryThreshold = newValue }
+    }
+
+    /// Minutes, or 0 for no limit.
+    var timeLimitMinutes: Int {
+        get { preferences.lidTimeLimitMinutes }
+        set { preferences.lidTimeLimitMinutes = newValue }
     }
 
     static func currentThermal() -> LidClosed.Thermal {
@@ -95,21 +111,27 @@ final class LidClosedModel {
             return
         }
         isActive = true
+        startedAt = now()
         system.writeHeartbeat(now: Date())
         startMonitoring()
-        message = "Lid-closed mode is on. It turns off at \(batteryThreshold)% on battery, when the Mac gets hot, or when NOVA quits."
+        let limit = timeLimitMinutes == 0 ? "no time limit" : "a \(LidClosed.durationPhrase(timeLimitMinutes)) time limit"
+        message = "Lid-closed mode is on, with \(limit). It turns off at \(batteryThreshold)% on battery, when the Mac gets hot, or when NOVA quits."
         refresh()
     }
 
-    /// The user turned the switch off, or a safety rule did. Always restores sleep.
-    func turnOff(because reason: String? = nil) {
+    /// Restores sleep and says why. Used for the user's switch, every safety rule, quitting, and a stale value.
+    func turnOff(reason: LidClosed.RestoreReason = .turnedOff) {
+        let wasActive = isActive
         monitor?.cancel()
         monitor = nil
         let restored = system.setSleepDisabled(false)
         system.clearHeartbeat()
         isActive = false
+        startedAt = nil
         if restored {
-            message = reason ?? "Lid-closed mode is off. Sleep is back to normal."
+            // Only a mode that was on has something to announce.
+            message = wasActive ? LidClosed.noticeText(for: reason).body : "Sleep is back to normal."
+            if wasActive { onRestore(reason) }
         } else {
             message = "Lid-closed mode is off, but macOS did not confirm that sleep is back on. Check the status above."
         }
@@ -119,13 +141,21 @@ final class LidClosedModel {
     /// Called when NOVA is quitting. Synchronous, so the setting is restored before the process exits.
     func terminate() {
         guard isActive else { return }
-        turnOff(because: "Lid-closed mode turned off because NOVA quit.")
+        turnOff(reason: .quit)
+    }
+
+    /// Shows the notice the watchdog left after a crash, if there is one. Called once at launch.
+    func deliverPendingNotice() {
+        guard let reason = system.takePendingNotice() else { return }
+        message = LidClosed.noticeText(for: reason).body
+        onRestore(reason)
     }
 
     private func restoreSleepAfterStaleState() {
         if permissionInstalled {
             if system.setSleepDisabled(false) {
-                message = "Sleep had been left disabled by an earlier run. NOVA restored it."
+                message = LidClosed.noticeText(for: .crash).body
+                onRestore(.crash)
             }
         } else {
             message = "Sleep is disabled in macOS from an earlier run. Run 'sudo pmset -a disablesleep 0' in Terminal to restore it."
@@ -147,17 +177,14 @@ final class LidClosedModel {
     }
 
     /// One monitoring pass. Public so tests can run it without waiting.
-    func checkOnce(now: Date = Date()) {
+    func checkOnce(wall: Date = Date()) {
         guard isActive else { return }
-        system.writeHeartbeat(now: now)
-        if let reason = LidClosed.stopReason(power: readPower(), thermal: readThermal(), batteryThreshold: batteryThreshold) {
-            switch reason {
-            case .lowBattery(let percent):
-                let level = percent.map { "\($0)%" } ?? "unknown"
-                turnOff(because: "Sleep is back on because the battery is low (\(level)).")
-            case .heat:
-                turnOff(because: "Sleep is back on because the Mac is hot. Let it cool before closing the lid.")
-            }
+        system.writeHeartbeat(now: wall)
+        let elapsed = startedAt.map { now() - $0 } ?? .zero
+        let seconds = Double(elapsed.components.seconds) + Double(elapsed.components.attoseconds) / 1e18
+        if let stop = LidClosed.stopReason(power: readPower(), thermal: readThermal(), batteryThreshold: batteryThreshold,
+                                           elapsedSeconds: seconds, limitMinutes: timeLimitMinutes) {
+            turnOff(reason: LidClosed.RestoreReason(stop: stop))
         }
     }
 
@@ -184,7 +211,7 @@ final class LidClosedModel {
 
     /// Turns sleep back on, removes the rule and the watchdog. Asks macOS for the administrator password.
     func removePermission() async {
-        turnOff(because: nil)
+        turnOff()
         isBusy = true
         let system = self.system
         let result = await Task.detached { system.removePermission() }.value

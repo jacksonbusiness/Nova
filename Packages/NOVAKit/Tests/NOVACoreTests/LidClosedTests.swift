@@ -103,4 +103,85 @@ final class LidClosedTests: XCTestCase {
         XCTAssertEqual(plist["ProgramArguments"] as? [String], ["/Applications/NOVA.app/Contents/MacOS/NOVA", "--lid-watchdog"])
         XCTAssertEqual(plist["StartInterval"] as? Int, LidClosed.watchdogIntervalSeconds)
     }
+
+    // MARK: - Time limit
+
+    func testTimeLimitStopsAtTheLimitAndNotBefore() {
+        let power = PowerState(source: .ac, batteryPercent: 100)
+        XCTAssertNil(LidClosed.stopReason(power: power, thermal: .nominal, batteryThreshold: 20,
+                                          elapsedSeconds: 7_199, limitMinutes: 120))
+        XCTAssertEqual(LidClosed.stopReason(power: power, thermal: .nominal, batteryThreshold: 20,
+                                            elapsedSeconds: 7_200, limitMinutes: 120),
+                       .timeLimit(minutes: 120))
+    }
+
+    func testNoLimitWhenZeroOrNil() {
+        let power = PowerState(source: .ac, batteryPercent: 100)
+        XCTAssertNil(LidClosed.stopReason(power: power, thermal: .nominal, batteryThreshold: 20,
+                                          elapsedSeconds: 1_000_000, limitMinutes: 0))
+        XCTAssertNil(LidClosed.stopReason(power: power, thermal: .nominal, batteryThreshold: 20,
+                                          elapsedSeconds: 1_000_000, limitMinutes: nil))
+    }
+
+    func testHeatAndBatteryTakePriorityOverTheTimeLimit() {
+        XCTAssertEqual(LidClosed.stopReason(power: PowerState(source: .ac, batteryPercent: 100), thermal: .serious,
+                                            batteryThreshold: 20, elapsedSeconds: 99_999, limitMinutes: 60), .heat)
+        XCTAssertEqual(LidClosed.stopReason(power: PowerState(source: .battery, batteryPercent: 5), thermal: .nominal,
+                                            batteryThreshold: 20, elapsedSeconds: 99_999, limitMinutes: 60),
+                       .lowBattery(percent: 5))
+    }
+
+    func testDefaultTimeLimitIsEightHoursAndIsOffered() {
+        XCTAssertEqual(LidClosed.defaultTimeLimitMinutes, 480)
+        XCTAssertTrue(LidClosed.timeLimitChoicesMinutes.contains(LidClosed.defaultTimeLimitMinutes))
+        XCTAssertTrue(LidClosed.timeLimitChoicesMinutes.contains(0), "No limit is an explicit choice")
+    }
+
+    // MARK: - Restore reasons and notices
+
+    func testRestoreReasonCodesRoundTrip() {
+        let reasons: [LidClosed.RestoreReason] = [
+            .timeLimit(minutes: 480), .lowBattery(percent: 12), .lowBattery(percent: nil),
+            .heat, .quit, .crash, .turnedOff,
+        ]
+        for reason in reasons {
+            XCTAssertEqual(LidClosed.RestoreReason(code: reason.code), reason, reason.code)
+        }
+    }
+
+    func testMalformedReasonCodesAreRejected() {
+        for bad in ["", "unknown", "timeLimit:abc", "timeLimit:-5", "lowBattery", "heat:extra"] {
+            XCTAssertNil(LidClosed.RestoreReason(code: bad), bad)
+        }
+    }
+
+    func testRestoreReasonMatchesEachStopReason() {
+        XCTAssertEqual(LidClosed.RestoreReason(stop: .timeLimit(minutes: 60)), .timeLimit(minutes: 60))
+        XCTAssertEqual(LidClosed.RestoreReason(stop: .lowBattery(percent: 9)), .lowBattery(percent: 9))
+        XCTAssertEqual(LidClosed.RestoreReason(stop: .heat), .heat)
+    }
+
+    func testEveryNoticeSaysWhyAndThatSleepIsNormal() {
+        let reasons: [(LidClosed.RestoreReason, String)] = [
+            (.timeLimit(minutes: 120), "2 hours"),
+            (.lowBattery(percent: 12), "12%"),
+            (.heat, "hot"),
+            (.quit, "NOVA quit"),
+            (.crash, "stopped unexpectedly"),
+            (.turnedOff, "You turned"),
+        ]
+        for (reason, expected) in reasons {
+            let text = LidClosed.noticeText(for: reason)
+            XCTAssertEqual(text.title, "Lid-closed mode turned off")
+            XCTAssertTrue(text.body.contains(expected), "\(reason): \(text.body)")
+            XCTAssertTrue(text.body.hasSuffix("Sleep is back to normal."), text.body)
+        }
+    }
+
+    func testDurationPhrases() {
+        XCTAssertEqual(LidClosed.durationPhrase(60), "1 hour")
+        XCTAssertEqual(LidClosed.durationPhrase(480), "8 hours")
+        XCTAssertEqual(LidClosed.durationPhrase(90), "90 minutes")
+        XCTAssertEqual(LidClosed.durationPhrase(1), "1 minute")
+    }
 }

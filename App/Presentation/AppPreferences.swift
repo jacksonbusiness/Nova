@@ -21,6 +21,7 @@ final class AppPreferences {
         static let notifications = "notifications.preferences"
         static let batteryWarning = "battery.warning"
         static let lidBatteryThreshold = "lid.batteryThreshold"
+        static let lidTimeLimitMinutes = "lid.timeLimitMinutes"
     }
 
     private let defaults: UserDefaults
@@ -109,6 +110,18 @@ final class AppPreferences {
             return min(max(stored, LidClosed.batteryThresholdRange.lowerBound), LidClosed.batteryThresholdRange.upperBound)
         }
         set { defaults.set(min(max(newValue, LidClosed.batteryThresholdRange.lowerBound), LidClosed.batteryThresholdRange.upperBound), forKey: Key.lidBatteryThreshold) }
+    }
+
+    /// Lid-closed mode turns off after this many minutes. `0` means no limit. Only the offered choices are kept.
+    var lidTimeLimitMinutes: Int {
+        get {
+            let stored = defaults.object(forKey: Key.lidTimeLimitMinutes) as? Int ?? LidClosed.defaultTimeLimitMinutes
+            return LidClosed.timeLimitChoicesMinutes.contains(stored) ? stored : LidClosed.defaultTimeLimitMinutes
+        }
+        set {
+            let value = LidClosed.timeLimitChoicesMinutes.contains(newValue) ? newValue : LidClosed.defaultTimeLimitMinutes
+            defaults.set(value, forKey: Key.lidTimeLimitMinutes)
+        }
     }
 
     var batteryWarning: BatteryWarningSettings {

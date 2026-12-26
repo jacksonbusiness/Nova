@@ -14,6 +14,7 @@ extension NotificationCategory {
         case .assertionFailed: "NOVA cannot keep the Mac awake"
         case .guardianApprovalRequired: "AI Guardian needs your approval"
         case .guardianIntegrationUnavailable: "An AI integration is unavailable"
+        case .lidClosedRestored: "Lid-closed mode turns off"
         }
     }
 }

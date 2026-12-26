@@ -11,6 +11,7 @@ public enum NotificationCategory: String, CaseIterable, Codable, Sendable {
     case assertionFailed
     case guardianApprovalRequired
     case guardianIntegrationUnavailable
+    case lidClosedRestored
 
     /// Whether the category is on when the user has never changed it.
     public var enabledByDefault: Bool {
@@ -18,6 +19,7 @@ public enum NotificationCategory: String, CaseIterable, Codable, Sendable {
         case .scheduleStarted, .scheduleEnded, .sessionEndingSoon, .sessionEnded: false
         case .lowBattery, .batteryProtectionActivated, .assertionFailed: true
         case .guardianApprovalRequired, .guardianIntegrationUnavailable: true
+        case .lidClosedRestored: true
         }
     }
 

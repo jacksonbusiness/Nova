@@ -147,6 +147,29 @@ final class LidClosedSystemTests: XCTestCase {
         XCTAssertNil(sys.heartbeatDate())
     }
 
+    func testAWatchdogResetLeavesACrashNoticeForTheNextLaunch() {
+        runner.sleepDisabled = true
+        let sys = system()
+        sys.writeHeartbeat(now: Date(timeIntervalSince1970: 1_000))
+        XCTAssertTrue(sys.runWatchdog(now: Date(timeIntervalSince1970: 1_500)))
+        XCTAssertEqual(sys.takePendingNotice(), .crash)
+        XCTAssertNil(sys.takePendingNotice(), "a notice is delivered once")
+    }
+
+    func testPendingNoticeIsReplacedNotStacked() {
+        let sys = system()
+        sys.writePendingNotice(.heat)
+        sys.writePendingNotice(.quit)
+        XCTAssertEqual(sys.takePendingNotice(), .quit)
+    }
+
+    func testAnUnreadableNoticeIsIgnored() throws {
+        let sys = system()
+        try FileManager.default.createDirectory(at: sys.supportDirectory, withIntermediateDirectories: true)
+        try "garbage".write(to: sys.pendingNoticeURL, atomically: true, encoding: .utf8)
+        XCTAssertNil(sys.takePendingNotice())
+    }
+
     func testWatchdogLeavesAliveNOVAAlone() {
         runner.sleepDisabled = true
         let sys = system()

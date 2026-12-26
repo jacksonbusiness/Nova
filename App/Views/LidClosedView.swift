@@ -40,6 +40,21 @@ struct LidClosedView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }
 
+                VStack(alignment: .leading, spacing: 4) {
+                    Picker("Time limit", selection: Binding(
+                        get: { model.timeLimitMinutes },
+                        set: { model.timeLimitMinutes = $0 })) {
+                        ForEach(LidClosed.timeLimitChoicesMinutes, id: \.self) { minutes in
+                            Text(minutes == 0 ? "No limit" : LidClosed.durationPhrase(minutes)).tag(minutes)
+                        }
+                    }
+                    .accessibilityIdentifier("lidTimeLimit")
+                    Text(model.timeLimitMinutes == 0
+                         ? "No time limit. Only the battery limit, heat, the switch, or quitting turn sleep back on."
+                         : "Sleep comes back on after \(LidClosed.durationPhrase(model.timeLimitMinutes)), even if the lid is still closed.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+
                 if let message = model.message {
                     Text(message)
                         .font(.caption)

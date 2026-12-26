@@ -107,6 +107,7 @@ public struct LidClosedSystem: Sendable {
     }
 
     public var heartbeatURL: URL { supportDirectory.appendingPathComponent("lid-heartbeat") }
+    public var pendingNoticeURL: URL { supportDirectory.appendingPathComponent("lid-pending-notice") }
     public var watchdogPlistURL: URL { launchAgentsDirectory.appendingPathComponent("\(LidClosed.watchdogLabel).plist") }
 
     // MARK: - Reading state (no privileges needed)
@@ -189,8 +190,24 @@ public struct LidClosedSystem: Sendable {
 
     // MARK: - Watchdog
 
-    /// One watchdog pass: if sleep is disabled and NOVA has stopped updating its heartbeat, turn sleep back on.
-    /// Returns true when it reset sleep.
+    /// Records why sleep was restored, for the app to show at its next launch. Replaces any earlier notice.
+    public func writePendingNotice(_ reason: LidClosed.RestoreReason) {
+        try? FileManager.default.createDirectory(at: supportDirectory, withIntermediateDirectories: true)
+        try? reason.code.write(to: pendingNoticeURL, atomically: true, encoding: .utf8)
+    }
+
+    /// Returns and deletes the pending notice, if there is one.
+    public func takePendingNotice() -> LidClosed.RestoreReason? {
+        guard let code = try? String(contentsOf: pendingNoticeURL, encoding: .utf8) else { return nil }
+        try? FileManager.default.removeItem(at: pendingNoticeURL)
+        return LidClosed.RestoreReason(code: code.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
+
+    /// One watchdog pass: if sleep is disabled and NOVA has stopped updating its heartbeat, turn sleep back on and
+    /// leave a notice for the next launch. Returns true when it reset sleep.
+    ///
+    /// The notice is not posted from here. The watchdog runs without the app's notification setup, and delivery
+    /// from it has not been verified. The app delivers the notice when it next opens.
     @discardableResult
     public func runWatchdog(now: Date) -> Bool {
         guard let disabled = readSleepDisabled() else { return false }
@@ -199,6 +216,7 @@ public struct LidClosedSystem: Sendable {
         }
         _ = setSleepDisabled(false)
         clearHeartbeat()
+        writePendingNotice(.crash)
         return true
     }
 

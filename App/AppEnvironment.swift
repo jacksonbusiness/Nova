@@ -103,7 +103,9 @@ final class AppEnvironment {
         self.preferences = preferences
         self.powerLog = powerLog
         self.notifications = notifications
-        self.lidClosed = LidClosedModel(system: lidSystem, preferences: preferences)
+        let lidClosed = LidClosedModel(system: lidSystem, preferences: preferences,
+                                       onRestore: { reason in notifications.lidClosedRestored(reason) })
+        self.lidClosed = lidClosed
         self.activityProvider = activityProvider
         self.readPowerState = readPowerState
         let dashboard = DashboardModel(controller: controller, readPowerState: readPowerState, preferences: preferences)
@@ -154,6 +156,7 @@ final class AppEnvironment {
         powerSourceObserver.start()
         scheduleManager.start()
         notifications.start()
+        lidClosed.deliverPendingNotice()
     }
 
     /// Stops listening. Call before the environment is discarded.

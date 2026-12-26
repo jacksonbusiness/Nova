@@ -91,6 +91,14 @@ final class NotificationRouter {
         }
     }
 
+    // MARK: - Lid-closed mode
+
+    /// Tells the user why lid-closed mode turned off. The reason and the wording come from NOVACore.
+    func lidClosedRestored(_ reason: LidClosed.RestoreReason) {
+        let text = LidClosed.noticeText(for: reason)
+        post(.lidClosedRestored, id: "lid.restored", title: text.title, body: text.body)
+    }
+
     // MARK: - Battery
 
     /// Starts the periodic battery check. Call once at launch.

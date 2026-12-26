@@ -64,6 +64,8 @@ final class LidClosedModelTests: XCTestCase {
     private var preferences: AppPreferences!
     private var power: PowerState!
     private var thermal: LidClosed.Thermal!
+    private var clock: ContinuousClock.Instant!
+    private var restores: [LidClosed.RestoreReason] = []
 
     override func setUp() async throws {
         directory = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("lidm-\(UUID().uuidString.prefix(8))")
@@ -73,6 +75,8 @@ final class LidClosedModelTests: XCTestCase {
         preferences = AppPreferences(defaults: UserDefaults(suiteName: suite)!)
         power = PowerState(source: .ac, batteryPercent: 100)
         thermal = .nominal
+        clock = ContinuousClock.now
+        restores = []
     }
 
     override func tearDown() async throws {
@@ -85,8 +89,16 @@ final class LidClosedModelTests: XCTestCase {
     }
 
     private func makeModel() -> LidClosedModel {
-        LidClosedModel(system: system(), preferences: preferences, executablePath: "/Applications/NOVA.app/Contents/MacOS/NOVA",
-                       readPower: { [unowned self] in self.power }, readThermal: { [unowned self] in self.thermal })
+        let model = LidClosedModel(system: system(), preferences: preferences, executablePath: "/Applications/NOVA.app/Contents/MacOS/NOVA",
+                       readPower: { [unowned self] in self.power }, readThermal: { [unowned self] in self.thermal },
+                       now: { [unowned self] in self.clock },
+                       onRestore: { [unowned self] in self.restores.append($0) })
+        return model
+    }
+
+    /// Moves the monotonic test clock forward, as time passing with the lid closed would.
+    private func advance(minutes: Int) {
+        clock = clock.advanced(by: .seconds(minutes * 60))
     }
 
     // MARK: - Turning on
@@ -128,7 +140,8 @@ final class LidClosedModelTests: XCTestCase {
         model.checkOnce()
         XCTAssertFalse(model.isActive)
         XCTAssertEqual(runner.sleepDisabled, false)
-        XCTAssertTrue(model.message?.contains("battery is low (12%)") ?? false)
+        XCTAssertTrue(model.message?.contains("12%") ?? false)
+        XCTAssertEqual(restores, [.lowBattery(percent: 12)])
     }
 
     func testBatteryAboveTheLimitKeepsItOn() {
@@ -224,4 +237,88 @@ final class LidClosedModelTests: XCTestCase {
         preferences.lidBatteryThreshold = 15
         XCTAssertEqual(preferences.lidBatteryThreshold, 15)
     }
+
+    // MARK: - Time limit and restore notices
+
+    func testTheTimeLimitTurnsSleepBackOnAndSaysSo() {
+        runner.permission = true
+        preferences.lidTimeLimitMinutes = 60
+        let model = makeModel()
+        model.requestOn()
+        advance(minutes: 59)
+        model.checkOnce()
+        XCTAssertTrue(model.isActive, "still inside the limit")
+        advance(minutes: 2)
+        model.checkOnce()
+        XCTAssertFalse(model.isActive)
+        XCTAssertEqual(runner.sleepDisabled, false)
+        XCTAssertEqual(restores, [.timeLimit(minutes: 60)])
+        XCTAssertTrue(model.message?.contains("1 hour") ?? false)
+    }
+
+    func testNoTimeLimitKeepsItOnForALongTime() {
+        runner.permission = true
+        preferences.lidTimeLimitMinutes = 0
+        let model = makeModel()
+        model.requestOn()
+        advance(minutes: 60 * 20)
+        model.checkOnce()
+        XCTAssertTrue(model.isActive)
+        XCTAssertTrue(restores.isEmpty)
+    }
+
+    func testTheDefaultTimeLimitIsEightHours() {
+        XCTAssertEqual(preferences.lidTimeLimitMinutes, 480)
+        preferences.lidTimeLimitMinutes = 17
+        XCTAssertEqual(preferences.lidTimeLimitMinutes, 480, "a value that is not offered falls back to the default")
+    }
+
+    func testTurningOffByTheUserSaysSo() {
+        runner.permission = true
+        let model = makeModel()
+        model.requestOn()
+        model.turnOff()
+        XCTAssertEqual(restores, [.turnedOff])
+    }
+
+    func testHeatIsReportedAsItsOwnReason() {
+        runner.permission = true
+        let model = makeModel()
+        model.requestOn()
+        thermal = .critical
+        model.checkOnce()
+        XCTAssertEqual(restores, [.heat])
+    }
+
+    func testQuitIsReportedAsQuit() {
+        runner.permission = true
+        let model = makeModel()
+        model.requestOn()
+        model.terminate()
+        XCTAssertEqual(restores, [.quit])
+    }
+
+    func testAStaleValueAtLaunchIsReportedAsACrash() {
+        runner.permission = true
+        runner.sleepDisabled = true
+        _ = makeModel()
+        XCTAssertEqual(restores, [.crash])
+    }
+
+    func testAPendingCrashNoticeIsDeliveredOnceAtLaunch() {
+        let model = makeModel()
+        system().writePendingNotice(.crash)
+        model.deliverPendingNotice()
+        XCTAssertEqual(restores, [.crash])
+        model.deliverPendingNotice()
+        XCTAssertEqual(restores, [.crash], "a notice is not repeated")
+    }
+
+    func testRemovingThePermissionWhileOffDoesNotAnnounceARestore() async {
+        runner.permission = true
+        let model = makeModel()
+        await model.removePermission()
+        XCTAssertTrue(restores.isEmpty)
+    }
 }
+
